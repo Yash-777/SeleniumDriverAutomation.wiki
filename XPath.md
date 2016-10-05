@@ -59,36 +59,85 @@ function HTMLElement_RelativeXPath(element) {
 
 #### _[MouseEvent](https://developer.mozilla.org/en/docs/Web/API/MouseEvent) + [KeyboardEvent](https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent) XPath:_
 
-_The MouseEvent interface represents events that occur due to the user interacting with a pointing device (such as a mouse). MouseEvent derives from UIEvent, which in turn derives from Event. Common events [list](http://javascript.info/tutorial/mouse-events) _
+_The MouseEvent interface represents events that occur due to the user interacting with a pointing device (such as a mouse). MouseEvent derives from UIEvent, which in turn derives from Event. Common events [list](http://javascript.info/tutorial/mouse-events)_
 
 
 _KeyboardEvent objects describe a user interaction with the keyboard. Each [event](http://javascript.info/tutorial/keyboard-events) describes a key; the event type (keydown, keypress, or keyup) identifies what kind of activity was performed._
 
+_We are using some of these listener functions to register events to document. [addEventListener](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener), [removeEventListener](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/removeEventListener). We can get the list of events through this function [getEventListeners(object)](https://developers.google.com/web/tools/chrome-devtools/console/command-line-reference#geteventlistenersobject)._
+
+![Event Listeners](https://developers.google.com/web/tools/chrome-devtools/console/images/get-event-listeners.png)
+
+_Based on [keycode](https://css-tricks.com/snippets/javascript/javascript-keycodes/#article-header-id-1) we are going to generate xpath on mouse event element._
+
 ```
-var eventXPath = '';
-function MouseEvent_XPath(e) {      
-    event = e.target || e.srcElement ||e.originalTarget;
+var onMouse_Event = null,onMouse_Tag = null, onMouse_TagName = null, eventXPath = '';
+var events = {
+	listnerApply : window.document,
+	activate : function() {
+		if (window.addEventListener) {  // W3C DOM
+			events.listnerApply.addEventListener('mousemove', events.MouseMove, false);
+			events.listnerApply.addEventListener('mouseout', events.MouseOut, false);
+			events.listnerApply.addEventListener('keydown', events.KeyDowns, false);
+		}
+	},
+	deActivate : function() {
+		if (window.removeEventListener) {  // W3C DOM
+			events.listnerApply.removeEventListener('mousemove', events.MouseMove, false);
+			events.listnerApply.removeEventListener('mouseout', events.MouseOut, false);
+			events.listnerApply.removeEventListener('keydown', events.KeyDown, false);
+		}
+	},
+		
+	MouseMove : function( MouseEvent ) {
+		onMouse_Event = MouseEvent;
+		onMouse_Tag = MouseEvent.target || MouseEvent.srcElement || MouseEvent.toElement;
+		onMouse_TagName = onMouse_Tag.nodeName || onMouse_Tag.tagName;
+		onMouse_Tag.style.setProperty ('border', '1px solid #0099cc', 'important');
+	},
+	
+	MouseOut : function ( MouseEvent ) {
+		onMouse_Event = MouseEvent;
+		onMouse_Tag.style.setProperty ('border', '0px', 'important');
+	},	
+	KeyDowns : function( KeyboardEvent ) {
+		keyDownCode = KeyboardEvent.keyCode || KeyboardEvent.which;
+				
+		if( keyDownCode == 16 || keyDownCode == 18 ) { // SHIFT - 16, ALT - 18
+			MouseEvent_XPath( onMouse_Event );	onMouse_Event.preventDefault();
+		}		
+		if( keyDownCode == 17 ) { // CTRL key value 17
+			events.deActivate();
+		}
+	}	
+};
+events.activate();
 
-    for ( var xpathEle = ''; event && event.nodeType == 1; event = event.parentNode ) {
-        if ( event.tagName == 'HTML' || event.tagName == 'html' ) {
-            eventXPath = '//html'+xpathEle;         break;
-        }     
-        if ( event.tagName == 'BODY' || event.tagName == 'body' ) {
-            eventXPath = '//html/body'+xpathEle;    break;
-        }     
+function MouseEvent_XPath(e) {
+	event = e.target || e.srcElement ||e.originalTarget;
 
-        // calculate position among siblings
-        var position = 0;
-        // Gets all siblings of that event.
-        var siblings = event.parentNode.children;
-        for (var i = 0; i < siblings.length; i++) {
-            var sibling = siblings[i];
-        // Check Sibling with our event if match then recursively call for its parent event.
-            if (sibling === event)  xpathEle = "/"+event.tagName+'['+(position+1)+']'+xpathEle;
+	for ( var xpathEle = ''; event && event.nodeType == 1; event = event.parentNode ) {
+		if ( event.tagName == 'HTML' || event.tagName == 'html' ) {
+			eventXPath = '//html'+xpathEle;		break;
+		}     
+		if ( event.tagName == 'BODY' || event.tagName == 'body' ) {
+			eventXPath = '//html/body'+xpathEle;	break;
+		}
 
-           // if it is a sibling with same tagName then only increments position. 
-            if (sibling.tagName === event.tagName)            position++;
-        }
-    }
+		// calculate position among siblings
+		var position = 0;
+		// Gets all siblings of that event.
+		var siblings = event.parentNode.children;
+		for (var i = 0; i < siblings.length; i++) {
+			var sibling = siblings[i];
+			// Check Sibling with our event if match then recursively call for its parent event.
+			if (sibling === event)  xpathEle = "/"+event.tagName+'['+(position+1)+']'+xpathEle;
+
+			// if it is a sibling with same tagName then only increments position.
+			if (sibling.tagName === event.tagName)		position++;
+		}
+	}
+	console.log('MouseEvent + KeyboardEvent XPath: ', eventXPath);
+	return eventXPath;
 }
 ```
