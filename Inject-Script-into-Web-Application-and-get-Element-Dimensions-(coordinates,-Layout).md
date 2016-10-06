@@ -41,6 +41,15 @@ String name = (String) ((JavascriptExecutor) driver).executeScript("return argum
 ```
 
 _JavaScript file:_
+
+_Use Element.[`getBoundingClientRect`](https://developer.mozilla.org/en/docs/Web/API/Element/getBoundingClientRect)() method returns the size of an element and its position relative to the viewport. below function is to get Element coordinates of the left-upper corner._
+
+![Element coordinates](http://javascript.info/files/tutorial/browser/dom/offsetSum.png)
+
+_To get the Layout width and height use these functions on HTMLElement [`offsetWidth`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/offsetWidth) and [`offsetHeight`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/offsetHeight)._ _Check this link to [getAbsoluteBoundingRect](https://gist.github.com/rgrove/5463265) Element values._
+ 
+![Dimensions-offset](https://developer.mozilla.org/@api/deki/files/186/=Dimensions-offset.png)
+
 ```
 injectingToDOM.js
 -----------------
