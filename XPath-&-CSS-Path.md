@@ -21,6 +21,14 @@ var xpathResult = document.evaluate(
 									);
 ```
 
+_[`DOM hierarchical structured tree Traversing`](http://javascript.info/tutorial/traversing-dom): Access always starts from the document. This object provides a variety of methods to search and modify elements. The DOM consists of a hierarchy of nodes where each node can have a parent, a list of child nodes and a nextSibling and previousSibling. from this information we will generate XPath._
+
+![Element Siblings](http://javascript.info/files/tutorial/browser/dom/siblings.png)
+
+_An element is one [`type of a node`](http://stackoverflow.com/questions/9979172/difference-between-node-object-and-element-object). The [nodeType](https://developer.mozilla.org/en/docs/Web/API/Node/nodeType) property can be used to distinguish different kind of nodes, such that elements, text and comments, from each other._
+
+![Node type constants](http://i.stack.imgur.com/wjsyB.png)
+
 ### _HTMLElement XPath:_
 
 ```
@@ -140,4 +148,37 @@ function MouseEvent_XPath(e) {
 	console.log('MouseEvent + KeyboardEvent XPath: ', eventXPath);
 	return eventXPath;
 }
+```
+
+### _CSS Path_
+
+_CSS locator work with simple attributes like ID and Class. To get the unique|absolute [CSS Path](http://stackoverflow.com/questions/3620116/get-css-path-from-dom-element) to a DOM-element as a CSS selector|locator use  below function._
+
+```
+function getFullCSSPath(element) {
+    if (element.tagName == 'HTML')    return 'html';
+      
+    var siblings = element.parentNode.childNodes;
+    for (var i = 0; i < siblings.length; i++) {
+        var sibling = siblings[i];
+        if (sibling === element)    {
+        	var elemCssPath = getShortCSSPath(element);
+      		return getFullCSSPath(element.parentNode)+' '+elemCssPath; 
+        }
+    }
+}
+function getShortCSSPath(element) {
+	var path = element.tagName.toLowerCase();
+	if(element.id) {
+		path += "#" + (element.id).replace(/\s+/g,"#");	
+	}		
+	if(element.className) {
+		path += "." + (element.className).replace(/\s+/g,".");
+	}		
+	return path;
+}
+
+console.log( getShortCSSPath(document.getElementsByTagName('div')[20]) ); // div#js-repo-pjax-container
+console.log( getFullCSSPath(document.getElementsByTagName('div')[20]) );
+// html body.logged-in.env-production.windows.vis-public div div div#js-repo-pjax-container
 ```
