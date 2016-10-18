@@ -5,8 +5,8 @@
 
 **Document Object Model**
 * [URL](Document-URL)
-* [Basic Functions](Inject-Script-into-Web-Application-and-get-Element-Dimensions-(coordinates,-Layout))
-* [Tree Elements](List-of-elements-from-an-HTML-document-Tree-structure)
+* [DOM Funtions](List-of-elements-from-an-HTML-document-Tree-structure)
+* [Injecting Script](Inject-Script-into-Web-Application-and-get-Element-Dimensions-(coordinates,-Layout))
 * [Removing Element](Remove-Element-(OR)-Elements-Attribute)
 * [Adding Element](Adding-Element-to-DOM)
 
