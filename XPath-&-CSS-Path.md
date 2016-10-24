@@ -21,6 +21,24 @@ var xpathResult = document.evaluate(
 									);
 ```
 
+### Examle from [_`stack`_](http://stackoverflow.com/a/32201731/5081877) & generation of xpath from [chrome browser](/Yash-777/Selenium/wiki/Browser-Features#generating-xpath-from-browser-dom).
+```
+function xpathEval(xpathExpression, dom, resultType, color) {
+	try {
+		var element = document.evaluate(xpathExpression, dom, null, resultType, null).singleNodeValue;
+		if( color != null && color != '' ) 
+			element.style.setProperty( 'outline', "3px solid "+color,"important");
+		return element;
+	} catch (e) {
+		return null;
+	}
+}
+
+Console :
+var xpathExpression = '//*[@id="js-repo-pjax-container"]/div[1]/div[1]/ul/li[1]/form';
+xpathEval(xpathExpression, window.document, 9, 'red');
+```
+
 _[`DOM hierarchical structured tree Traversing`](http://javascript.info/tutorial/traversing-dom): Access always starts from the document. This object provides a variety of methods to search and modify elements. The DOM consists of a hierarchy of nodes where each node can have a parent, a list of child nodes and a nextSibling and previousSibling. from this information we will generate XPath._
 
 ![Element Siblings](http://javascript.info/files/tutorial/browser/dom/siblings.png)
@@ -154,6 +172,7 @@ function MouseEvent_XPath(e) {
 
 _CSS locator work with simple attributes like ID and Class. To get the unique|absolute [CSS Path](http://stackoverflow.com/questions/3620116/get-css-path-from-dom-element) to a DOM-element as a CSS selector|locator use  below function._
 
+_Example [Code](http://stackoverflow.com/a/32306303/5081877):_
 ```
 function getFullCSSPath(element) {
     if (element.tagName == 'HTML')    return 'html';
