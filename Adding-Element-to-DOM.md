@@ -1,3 +1,4 @@
+### Adding Node | Element:
 _Adding an element-Node to a DOM tree at a specified position or last to a Specified Element as a ChildNode._
 
 _Using any these Functions:_
@@ -46,4 +47,20 @@ var xpath_DOMElement = '//*[@id="js-repo-pjax-container"]/div[1]/div[1]/h1/stron
 var childHTML = '<div id="Yash">My <B>\"Repository\"</B></div>';
 var position = 'beforeend';
 insertHTML_ByXPath(xpath_DOMElement, position, childHTML);
+```
+
+### Adding Attribute to an Element:
+
+_Element.[setAttribute](https://developer.mozilla.org/en/docs/Web/API/Element/setAttribute)(): Adds a new attribute or changes the value of an existing attribute on the specified element._
+
+_`Syntax & Example` to [disable](https://www.w3.org/TR/1999/REC-html401-19991224/interact/forms.html#adef-disabled) a button: The following elements support the disabled attribute: BUTTON, INPUT, OPTGROUP, OPTION, SELECT, and TEXTAREA._
+```
+element.setAttribute(name, value);
+
+HTML « <button>Hello World</button>
+
+var b = document.querySelector("button");
+b.setAttribute("disabled", "disabled"); // true | false | disabled 
+
+b.removeAttribute("disabled"); // b.disabled=false;
 ```
