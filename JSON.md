@@ -1,0 +1,91 @@
+### [`JavaScript Object Notation`](https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/JSON) used as a Hash map
+
+_[JSON](http://www.json.org/) is built on two structures:_
+* _A collection of name/value pairs. In various languages, this is realized as an object, record, struct, dictionary, hash table, keyed list, or associative array. An object is an UN-ordered set of name/value pairs. An object begins with { (left brace) and ends with } (right brace). Each name is followed by : (colon) and the name/value pairs are separated by , (comma)._
+
+![JSON Object](http://www.json.org/object.gif)
+
+* _An ordered list of values. In most languages, this is realized as an array, vector, list, or sequence. An array is an ordered collection of values. An array begins with [ (left bracket) and ends with ] (right bracket). Values are separated by , (comma)._
+
+![JSON Array](http://www.json.org/array.gif)
+
+### JSON syntax for storing and exchanging data.
+
+_`Example` to create a string equivalent to an object by listing all attributes and values._
+```
+var arr = new Array();
+arr[0] = 'Yash';
+arr[1] = '777';
+
+var obj = { 'app' : 'github' };
+
+var json = new Object();
+json['Key'] = 'key_val';
+json.property = 'property_Val';
+json['array'] = arr;
+json['obj'] = obj;
+
+console.log('JSON :', json);
+
+O/P: JSON : Object {Key: "key_val", property: "property_Val", array: Array[2], obj: Object}
+```
+
+
+### Converting [`Javascript Object to a simple JSON-string`](http://stackoverflow.com/questions/8294088/javascript-object-vs-json)
+_The JSON.[stringify](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify)() method converts a JavaScript value to a JSON string._
+
+_The jsonString is a serialized version of the input object, JSON is literally a string representation. It is just a string._
+```
+var jsonString = JSON.stringify( json );
+console.log('JSON String: ', jsonString );
+
+O/P: JSON String: {"Key":"key_val","property":"property_Val","array":["Yash","777"],"obj":{"app":"github"}}
+```
+
+### Converting jsonString to JavaScript Object
+
+_The JSON.[parse](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse)() method parses a JSON string, constructing the JavaScript value or object described by the string._
+
+_The jsonString is de-serialized to an identical looking object using JSON.parse()_
+
+```
+var jsonObject = JSON.parse( jsonString );
+console.log('JSON Object : ', jsonObject );
+
+O/P: JSON Object : Object {Key: "key_val", property: "property_Val", array: Array[2], obj: Object}
+```
+
+### [`Swap`](http://stackoverflow.com/a/1970193/5081877) keys and values of a JSON Obejct:
+
+_[Example JOSN Format:](http://stackoverflow.com/q/23013573/5081877)_ `{A : 1, B : 2, C : 3, D : 4}`.
+
+_To a swapJsonKeyValues() method We’ll pass an object as a parameter, We then create a new empty object with [`interchanging keys and values`](http://nelsonwells.net/2011/10/swap-object-key-and-values-in-javascript/) and then return it._
+```
+var jsonObj    = {A : 1, B : 2, C : 3, D : 4};
+var jsonString = '{A : 1, B : 2, C : 3, D : 4}';
+
+function swapJsonKeyValues( object  ) {
+    var newobj = {};
+    for (var key in object ) {
+        if ( object.hasOwnProperty( key )) {
+            newobj[ object[key]] = key;
+        }
+    }
+    return newobj;
+}
+
+var jsonObject = swapJsonKeyValues( jsonObj );
+console.log('JSON Object: ', stateAbbrs );
+console.log('JSON String: ', JSON.stringify( jsonObject ) );
+```
+
+### JSON [`keys count`](http://stackoverflow.com/a/6283527/5081877)
+```
+function count( obj ) { return Object.keys( obj ).length; }
+```
+### HTML Special Characters
+
+```
+
+```
+
