@@ -95,6 +95,66 @@ _Reserved Characters must be escaped by HTML: We can use a character escape to r
 _To display HTML Tags as a normal form in web page we use `<pre>`, `<code>` tags or we can escape them. Escaping the string by replacing with any occurrence of the "&" character by the string "&amp;" and any occurrences of the ">" character by the string "&gt;". Ex: [`stackoverflow post`](http://stackoverflow.com/q/1091945/5081877)_
 
 ```
+function escapeCharEntities() {
+	var map = {
+		"&": "&amp;",
+		"<": "&lt;",
+		">": "&gt;",
+		"\"": "&quot;",
+		"'": "&apos;"
+	};
+	return map;
+}
 
+var html = {
+	
+	encodeRex : function () {
+		html.swapJsonKeyValues( escapeCharEntities () );
+		return  new RegExp(html.keys, 'gm');
+	}, 
+	decodeRex : function () {
+		html.swapJsonKeyValues( escapeCharEntities () );
+		return  new RegExp(html.values, 'gm');
+	}, 
+	swapJsonKeyValues : function ( json ) {
+		var count = Object.keys( json ).length;
+		var obj = {};
+		var keys = '[', val = '(', keysCount = 1;
+		for(var key in json) {
+			if ( json.hasOwnProperty( key ) ) {
+				obj[ json[ key ] ] = key;
+				keys += key;
+				if( keysCount < count ) {
+					val += json[ key ]+'|';
+				} else {
+					val += json[ key ];
+				}
+				keysCount++;
+			}
+		}
+		keys += ']';	val  += ')';
+		//console.log( keys, ' == ', val);
+		html.keys = keys;
+		html.values = val;
+		return obj;
+	},
+	keys : '', 
+	values : '', 
+	encodeMap : JSON.parse( JSON.stringify( escapeCharEntities () ) ), 
+	decodeMap : JSON.parse( JSON.stringify( html.swapJsonKeyValues( escapeCharEntities () ) ) ), 
+	encode : function ( str ) {
+		return str.replace(html.encodeRex(), function(m) { return html.encodeMap[m]; });
+	},
+	decode : function ( str ) {
+		return str.replace(html.decodeRex(), function(m) { return html.decodeMap[m]; });
+	}
+};
+
+console.log('Encode: ', html.encode('<input type="password" name="password" value=""/>') ); 
+console.log('Decode: ', html.decode(html.encode('<input type="password" name="password" value=""/>')) );
+
+O/P:
+Encode:  &lt;input type=&quot;password&quot; name=&quot;password&quot; value=&quot;&quot;/&gt;
+Decode:  <input type="password" name="password" value=""/>
 ```
 
