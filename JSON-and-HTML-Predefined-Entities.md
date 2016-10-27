@@ -106,42 +106,16 @@ function escapeCharEntities() {
 	return map;
 }
 
+var mapkeys = '', mapvalues = '';
 var html = {
-	
 	encodeRex : function () {
-		html.swapJsonKeyValues( escapeCharEntities () );
-		return  new RegExp(html.keys, 'gm');
+		return  new RegExp(mapkeys, 'gm');
 	}, 
 	decodeRex : function () {
-		html.swapJsonKeyValues( escapeCharEntities () );
-		return  new RegExp(html.values, 'gm');
-	}, 
-	swapJsonKeyValues : function ( json ) {
-		var count = Object.keys( json ).length;
-		var obj = {};
-		var keys = '[', val = '(', keysCount = 1;
-		for(var key in json) {
-			if ( json.hasOwnProperty( key ) ) {
-				obj[ json[ key ] ] = key;
-				keys += key;
-				if( keysCount < count ) {
-					val += json[ key ]+'|';
-				} else {
-					val += json[ key ];
-				}
-				keysCount++;
-			}
-		}
-		keys += ']';	val  += ')';
-		//console.log( keys, ' == ', val);
-		html.keys = keys;
-		html.values = val;
-		return obj;
+		return  new RegExp(mapvalues, 'gm');
 	},
-	keys : '', 
-	values : '', 
-	encodeMap : JSON.parse( JSON.stringify( escapeCharEntities () ) ), 
-	decodeMap : JSON.parse( JSON.stringify( html.swapJsonKeyValues( escapeCharEntities () ) ) ), 
+	encodeMap : JSON.parse( JSON.stringify( escapeCharEntities () ) ),
+	decodeMap : JSON.parse( JSON.stringify( swapJsonKeyValues( escapeCharEntities () ) ) ),
 	encode : function ( str ) {
 		return str.replace(html.encodeRex(), function(m) { return html.encodeMap[m]; });
 	},
@@ -149,6 +123,29 @@ var html = {
 		return str.replace(html.decodeRex(), function(m) { return html.decodeMap[m]; });
 	}
 };
+
+function swapJsonKeyValues ( json ) {
+	var count = Object.keys( json ).length;
+	var obj = {};
+	var keys = '[', val = '(', keysCount = 1;
+	for(var key in json) {
+		if ( json.hasOwnProperty( key ) ) {
+			obj[ json[ key ] ] = key;
+			keys += key;
+			if( keysCount < count ) {
+				val += json[ key ]+'|';
+			} else {
+				val += json[ key ];
+			}
+			keysCount++;
+		}
+	}
+	keys += ']';	val  += ')';
+	console.log( keys, ' == ', val);
+	mapkeys = keys;
+	mapvalues = val;
+	return obj;
+}
 
 console.log('Encode: ', html.encode('<input type="password" name="password" value=""/>') ); 
 console.log('Decode: ', html.decode(html.encode('<input type="password" name="password" value=""/>')) );
