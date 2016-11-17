@@ -20,6 +20,8 @@ The suite package constitutes of the following sets of tools:
 | supports only Firefox   | It allows executing test scripts with a varied range of versions of Mozilla Firefox, Google Chrome, Internet Explorer and Opera.     | Same as RC    | Same as RC  |
 | Selenium IDE includes the entire Selenium Core, allowing you to easily and quickly record and play back tests in the actual environment that they will run in.  | It doesn't support record and playback feature   | Same as RC   | Same as RC   |
 
+![Selenium Versions](http://www.guru99.com/images/SeleniumSuite.png)
+
 --------------------------------------------------------------------------------
 **WebDriver** doesn't require any server start before start execution. You can see that [`WebDriver`](https://github.com/Yash-777/SeleniumSource/wiki/Getting-Started) acts just as a normal Java library does: it's entirely self-contained, and you don't need to remember to start any additional processes or run any installers before using it.
 
@@ -28,7 +30,7 @@ WebDriver driver = new FirefoxDriver();
 ```
 
 --------------------------------------------------------------------------------
-**Running Standalone [Selenium Server](http://selenium-release.storage.googleapis.com/index.html):**
+**Running Standalone [Selenium Server](http://selenium-release.storage.googleapis.com/index.html):** stack-overflow  [POST](http://stackoverflow.com/a/39640250/5081877)
 
 Form [Jar Source](https://github.com/Yash-777/SeleniumSource) **Main-Class** is `org.openqa.grid.selenium.GridLauncher`
 
@@ -54,15 +56,37 @@ As per **`Grid Role`** class - Selenium server can run in one of the following r
 Java Client Driver:	
 Client-Configures your browser to use the Selenium Server as an HTTP proxy and passes browser commands to server through `"/selenium-server/RemoteRunner.html?sessionId=1234"`, clients may send Driver **Command requests** to selenium server over HTTP as follows:
 
+URL like : <kbd>chrome://src/content/RemoteRunner.html?sessionId=197059bf9da94d5fada1af1bd04f3572&multiWindow=true&baseUrl=https%3A%2F%2Fwww.google.co.in%2F&debugMode=false&driverUrl=http://localhost:4444/selenium-server/driver/</kbd>
+
+
+![RC_SeleniumINterface](https://github.com/Yash-777/Selenium/blob/master/RC_SeleniumINterface.png?raw=true)
+
 Code & Requests: RC Server continuously runs. we create daemon and from that communicate with browser.
 ```java
-    Selenium daemon = new DefaultSelenium("172.16.20.156", 4464, "*firefox", "https://www.google.co.in/");
-    daemon.start(); -- daemon.stop(); (OR)
-    setUp("http://www.google.com/", "*firefox", 4454); selenium.windowMaximize();
+public class SeleniumRC_SeleniumInterface {
+	
+	@SuppressWarnings("deprecation")
+	public static void main(String[] args) throws InterruptedException, IOException {
+		com.thoughtworks.selenium.Selenium daemon = 
+				new DefaultSelenium("127.0.0.1", 4444, "*firefox", "https://www.google.co.in/");
+		daemon.start();
+		
+		daemon.windowMaximize(); 
+		daemon.open("/");
+
+		daemon.type("q", "selenium rc");
+		daemon.click("btnG");
+
+		Thread.sleep( 1000 * 7 );
+
+		daemon.close();
+		daemon.stop();
+	}
+}
 ```
-```html    
-GET:http://localhost:4454/selenium-server/driver/?cmd=open&1=https://www.google.co.in/&sessionId=9b1a232d9478497892e09cfc93cf665a
-```
+
+Driver Requesting URL like : <kbd>GET:http://localhost:4454/selenium-server/driver/?cmd=open&1=https://www.google.co.in/&sessionId=197059bf9da94d5fada1af1bd04f3572</kbd>
+
  - **`RC `**([`WebDriver`](http://www.seleniumhq.org/docs/03_webdriver.jsp#backing-webdriver-with-selenium)` interface)`**`- IP:Port/wd/hub/static/resource/hub.html`**:
 
 *[RWD](https://github.com/Yash-777/SeleniumSource/wiki/RemoteWebDriver) Code & [Requests](https://advancedrestclient.com/)*:
@@ -70,6 +94,7 @@ GET:http://localhost:4454/selenium-server/driver/?cmd=open&1=https://www.google.
 ![Not GRID](https://github.com/Yash-777/SeleniumAutomation/blob/master/NON_GRID.png?raw=true)
 
 Start [`Selenium Server with Java Code`](http://www.testingexcellence.com/how-to-start-selenium-server-with-java-code/):
+
 ```java
 import org.openqa.selenium.server.RemoteControlConfiguration;
 import org.openqa.selenium.server.SeleniumServer;
@@ -106,7 +131,6 @@ public class SocketServer {
 		}
 	}
 }
-
 ```
 
 **NOTE:** Place the browser related drivers in Class Path.
@@ -129,21 +153,52 @@ public class SocketServer {
 
 **Selenium [Grid](https://github.com/Yash-777/SeleniumSource/wiki/Grid2)** can be used to execute same or different test scripts on multiple platforms and browsers concurrently so as to achieve distributed test execution, testing under different environments and saving execution time remarkably. [ `- IP:Port/grid/console`]
 
-**HUB** *`Grid HUB Running as a standalone server:` Hub is a central point which distributing tests on several node-machines, which are registered to it for parallel execution.*
+**Configure the HUB «** *`Grid HUB Running as a standalone server:` Hub is a central point which distributing tests on several node-machines, which are registered to it for parallel execution.*
 
 ```java
-    java -jar selenium-server-standalone-2.53.0.jar -host 127.0.0.1 -port 4454 -role hub -log "D:\\HUB_Log.txt"
+-------------------------------
+Running as a grid hub:
+-------------------------------
+    java -jar selenium-server-standalone-2.53.0.jar -host 127.0.0.1 -port 4444 -role hub 
+-nodeTimeout 6000 -timeout=20 -browserTimeout=60 -log "D:\\HUB_Log.txt"
 ```
-**NODE** *[RC] has to post a request to HUB in order to register with it, by this URL - `IP:Port//grid/register`.* 
+**NODE** [RC] has to post a request to HUB in order to register with it, by this URL - **`IP:Port//grid/register`** 
 
 ```java
-    java -jar selenium-server-standalone-2.53.0.jar -host 127.0.0.1 -port 4458 -role node 
-    -hub http://127.0.0.1:4454/grid/register -hubHost 127.0.0.1 -hubPort 4454 
-    -browser browserName=firefox,version=24.0, maxinstance=1,platform=WINDOWS7 
-    -browser  browserName=chrome,version=53.0,platform=WINDOWS 
-    -Dwebdriver.chrome.driver=D:\\Drivers\\chromedrivers\\2.24\\chromedriver.exe
+-------------------------------
+Running as a grid node:
+-------------------------------
+java -jar selenium-server-standalone-2.53.0.jar -port 4456 -role node -hub http://localhost:4454/grid/register 
+-browser  "browserName=firefox, version=39.0, firefox_binary=C:\Program Files (x86)\Mozilla Firefox\firefox.exe, maxinstance=2, platform=WINDOWS" 
+-browser  "browserName=chrome, version=54.0, platform=WINDOWS" 
+-browser  "browserName=internet explorer, version=11, platform=WINDOWS" 
+-Dwebdriver.ie.driver="D:\\Drivers\\IEDrivers\\iedriver64\\IEDriverServer.exe" 
+-Dwebdriver.chrome.driver="D:\\Drivers\\chromedrivers\\2.24\\chromedriver.exe" 
+-Dwebdriver.firefox.logfile="D:\\FirefoxInstance.txt"	-Dwebdriver.chrome.logfile="D:\\ChromeInstance.txt" -Dwebdriver.ie.logfile="D:\\IEInstance.txt"
 ```
+`browser Instance INFO:` browserName=chrome, version=53.0, maxinstance=1, platform=WINDOWS Command Line parameters with [System Property](http://docs.oracle.com/javase/6/docs/technotes/tools/windows/java.html) values -Dproperty=value -D[chrome](http://chromedriver.storage.googleapis.com/index.html)=[driverAddress](http://chromedriver.storage.googleapis.com/) (If value is a string that contains spaces, you must enclose the string in double quotes)
 
-`Running as a grid node:` browser Instance INFO: browserName=chrome, version=53.0, maxinstance=1, platform=WINDOWS Command Line parameters with [System Property](http://docs.oracle.com/javase/6/docs/technotes/tools/windows/java.html) values -Dproperty=value -D[chrome](http://chromedriver.storage.googleapis.com/index.html)=[driverAddress](http://chromedriver.storage.googleapis.com/) (If value is a string that contains spaces, you must enclose the string in double quotes)
+![GRID HUB](https://github.com/Yash-777/Selenium/blob/master/GRID.png?raw=true)
 
+```java
+public class SeleniumRC_GRID {
+
+	public static void main(String[] args) throws MalformedURLException, InterruptedException {
+		URL remoteHUBAddress = new URL("http://127.0.0.1:4454/wd/hub");
+		
+		DesiredCapabilities registerdNODEChrome = DesiredCapabilities.chrome();
+		registerdNODEChrome.setVersion("54.0");
+		registerdNODEChrome.setPlatform(Platform.WINDOWS);
+
+		WebDriver driver = new RemoteWebDriver(remoteHUBAddress, registerdNODEChrome);
+		
+		driver.get("https://www.google.com");
+		
+		Thread.sleep( 1000 * 10 );
+		
+		driver.close();
+		driver.quit();
+	}
+}
+```
 
