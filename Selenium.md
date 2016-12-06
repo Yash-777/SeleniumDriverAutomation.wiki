@@ -102,32 +102,43 @@ import java.net.BindException;
 import java.net.ServerSocket;
 
 public class SocketServer {
+	static String driverEXEPath = "D:\\SeleniumDriverAutomation/Drivers/Chrome/2.24/chromedriver.exe";
+	static String driverEXEPathIE = "D:\\SeleniumDriverAutomation/Drivers/IExplore/32/IEDriverServer.exe";
+	
 	public static SeleniumServer server;
 	public static void main(String[] args) throws Exception {
-		startSeleniumServer();
+		startNonGrid_Server();
 	}
-	public static void startSeleniumServer() throws Exception {
+	public static void startNonGrid_Server() throws Exception {
 		try {
-			ServerSocket serverSocket = new ServerSocket(RemoteControlConfiguration.DEFAULT_PORT);
-			serverSocket.close();
-			//Server not up, start it
-			try {
-				RemoteControlConfiguration rcc = new RemoteControlConfiguration();
-				rcc.setPort(RemoteControlConfiguration.DEFAULT_PORT);
-				server = new SeleniumServer(false, rcc);
-			} catch (Exception e) {
-				System.err.println("Could not create Selenium Server because of: " + e.getMessage());
-				e.printStackTrace();
+			RemoteControlConfiguration rcc = new RemoteControlConfiguration();
+			rcc.setPort( 4454 );
+			
+			ServerSocket serverSocket = new ServerSocket( rcc.getPort() );
+			if ( !serverSocket.isClosed() ) {
+				System.out.println("PORT is in use..., So closing the stream on this port.");
+				serverSocket.close();
 			}
-			try {
-				server.start();
-				System.out.println("Server started");
-			} catch (Exception e) {
-				System.err.println("Could not start Selenium Server because of: " + e.getMessage());
-				e.printStackTrace();
-			}
+
+			System.setProperty(ChromeDriverService.CHROME_DRIVER_EXE_PROPERTY, driverEXEPath);
+			System.setProperty(InternetExplorerDriverService.IE_DRIVER_EXE_PROPERTY, driverEXEPathIE);
+			
+			server = new SeleniumServer(false, rcc);
+			server.start();
+			System.out.println("Static HUB HTML URL : http://127.0.0.1:4444/wd/hub/static/resource/hub.html");
+			
+			System.out.println("Please Enter to stop service.");
+			System.in.read();
+			System.in.read();
+		
+			server.stop();
 		} catch (BindException e) {
 			System.out.println("Selenium server already up, will reuse...");
+		} catch(IOException e) {
+			e.printStackTrace();
+		} catch (Exception e) {
+			System.err.println("Could not create Selenium Server because of: " + e.getMessage());
+			e.printStackTrace();
 		}
 	}
 }
