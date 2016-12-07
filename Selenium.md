@@ -32,34 +32,59 @@ WebDriver driver = new FirefoxDriver();
 --------------------------------------------------------------------------------
 **Running Standalone [Selenium Server](http://selenium-release.storage.googleapis.com/index.html):** stack-overflow  [POST](http://stackoverflow.com/a/39640250/5081877)
 
-Form [Jar Source](https://github.com/Yash-777/SeleniumSource) **Main-Class** is `org.openqa.grid.selenium.GridLauncher`
+**Command Line:** Form [Jar Source](https://github.com/Yash-777/SeleniumSource) **Main-Class** is `org.openqa.grid.selenium.GridLauncher`
 
+```java
+public static void main(String[] args) throws Exception {
+    CommandLineOptionHelper helper = new CommandLineOptionHelper(args);
+    GridRole role = GridRole.find(args);
+	
+    // If -role option is omitted the server runs standalone
+    ...
+}
+```
 As per **`Grid Role`** class - Selenium server can run in one of the following roles:
  
 
-> 1. **`NOT_GRID`** *[If -role option is omitted the server runs standalone not being a part of a grid]* 
-> 2. **`HUB`** *[as a hub of a Selenium grid]* 
-> 3. **`NODE`** *[as a node of a Selenium grid]*
+> 1. <b>NOT_GRID</b> **[If -role option is omitted the server runs `standalone` not being a part of a grid]** 
+> 2. <b>HUB</b> **[as a hub of a Selenium grid]**
+> 3. <b>NODE</b> **[as a node of a Selenium grid]**
 
 --------------------------------------------------------------------------------
-**NOT GRID**
+**NOT GRID [standalone server]**
 
- - **`RC `**[`(Selenium interface)`](https://github.com/Yash-777/SeleniumSource/blob/master/java/client/src/com/thoughtworks/selenium/Selenium.java)**`- IP:Port/selenium-server`**:
-
-**[Selenium](https://en.wikipedia.org/wiki/Selenium_(software)) Remote Control ( [RC](http://www.seleniumhq.org/docs/05_selenium_rc.jsp#using-the-java-client-driver) ) requires server to be started before executing the test scripts.** RC server injects **Selenium core (JavaScript)** into the browser. The core (daemon process) receives commands from server by your test scripts and executes them in browser then results to your program. But cannot handle moving mouse cursors & mobile execution.
 ```java
-    D:\> java -jar selenium-server-standalone-*.jar -host 127.0.0.1 -port 4444
+D:\SeleniumJar_Source>java -jar selenium-server-standalone-2.53.0.jar -help
+
+-------------------------------
+Running as a standalone server:
+-------------------------------
+
+Usage: java -jar selenium-server.jar [-interactive] [options]
+
+  -port <nnnn>: the port number the selenium server should use (default 4444)
+  -log <logFileName>: writes lots of debug information out to a logfile and disables logging to console
+
+D:\SeleniumJar_Source>java -jar selenium-server-standalone-2.53.0.jar -port 4454 -log D:\SeleniumDriverAutomation\Drivers\log\standalone_NONGRID.log
+
+org.openqa.selenium.server.SeleniumServer - RemoteWebDriver instances should connect to: http://127.0.0.1:4454/wd/hub
+Writing debug logs to D:\SeleniumDriverAutomation\Drivers\log\standalone_NONGRID.log
 ```
 
 **NOTE:** Place the browser related drivers at the location where the `selenium-server-standalone-*.jar` is available.
 
+ - **`RC `**[`(Selenium interface)`](https://github.com/Yash-777/SeleniumSource/blob/master/java/client/src/com/thoughtworks/selenium/Selenium.java)**`- IP:Port/selenium-server`**:
+
+**[Selenium](https://en.wikipedia.org/wiki/Selenium_(software)) Remote Control ( [RC](http://www.seleniumhq.org/docs/05_selenium_rc.jsp#using-the-java-client-driver) ) requires server to be started before executing the test scripts.** RC server injects **Selenium core (JavaScript)** into the browser. The core (daemon process) receives commands from server by your test scripts and executes them in browser then results to your program. But cannot handle moving mouse cursors & mobile execution.
+
 Java Client Driver:	
 Client-Configures your browser to use the Selenium Server as an HTTP proxy and passes browser commands to server through `"/selenium-server/RemoteRunner.html?sessionId=1234"`, clients may send Driver **Command requests** to selenium server over HTTP as follows:
 
-URL like : <kbd>chrome://src/content/RemoteRunner.html?sessionId=197059bf9da94d5fada1af1bd04f3572&multiWindow=true&baseUrl=https%3A%2F%2Fwww.google.co.in%2F&debugMode=false&driverUrl=http://localhost:4444/selenium-server/driver/</kbd>
+```javascript
+URL like : chrome://src/content/RemoteRunner.html?sessionId=197059bf9da94d5fada1af1bd04f3572&multiWindow=true&baseUrl=https%3A%2F%2Fwww.google.co.in%2F&debugMode=false&driverUrl=http://localhost:4444/selenium-server/driver/
+```
 
-
-![RC_SeleniumINterface](https://github.com/Yash-777/Selenium/blob/master/RC_SeleniumINterface.png?raw=true)
+![RC_SeleniumInterface](https://github.com/Yash-777/Selenium/blob/master/RC_SeleniumINterface.png?raw=true)
 
 Code & Requests: RC Server continuously runs. we create daemon and from that communicate with browser.
 ```java
@@ -167,18 +192,34 @@ public class SocketServer {
 **Configure the HUB «** *`Grid HUB Running as a standalone server:` Hub is a central point which distributing tests on several node-machines, which are registered to it for parallel execution.*
 
 ```java
+D:\SeleniumJar_Source>java -jar selenium-server-standalone-2.53.0.jar -role hub -help
+
 -------------------------------
 Running as a grid hub:
 -------------------------------
-    java -jar selenium-server-standalone-2.53.0.jar -host 127.0.0.1 -port 4444 -role hub 
+Usage: java -jar selenium-server.jar -role hub [options]
+
+  -host: <IP | hostname> : usually not needed and determined automatically. For exotic network configuration, network with VPN, specifying the host might be necessary.
+  -port: <xxxx> : the port the remote/hub will listen on. Default to 4444.
+
+D:\SeleniumJar_Source>java -jar selenium-server-standalone-2.53.0.jar -host 127.0.0.1 -port 4444 -role hub 
 -nodeTimeout 6000 -timeout=20 -browserTimeout=60 -log "D:\\HUB_Log.txt"
 ```
-**NODE** [RC] has to post a request to HUB in order to register with it, by this URL - **`IP:Port//grid/register`** 
+
+**NODE | RC registration by Command Line & System properties to HUB.**
+
+**Registration URL « `//IP:Port/grid/register`** 
 
 ```java
+D:\SeleniumJar_Source>java -jar selenium-server-standalone-2.53.0.jar -role node -help
+(OR)
+D:\SeleniumJar_Source>java -jar selenium-server-standalone-2.53.0.jar -role RC -help
+
 -------------------------------
 Running as a grid node:
 -------------------------------
+Usage: java -jar selenium-server.jar -role node [options]
+
 java -jar selenium-server-standalone-2.53.0.jar -port 4456 -role node -hub http://localhost:4454/grid/register 
 -browser  "browserName=firefox, version=39.0, firefox_binary=C:\Program Files (x86)\Mozilla Firefox\firefox.exe, maxinstance=2, platform=WINDOWS" 
 -browser  "browserName=chrome, version=54.0, platform=WINDOWS" 
@@ -188,6 +229,59 @@ java -jar selenium-server-standalone-2.53.0.jar -port 4456 -role node -hub http:
 -Dwebdriver.firefox.logfile="D:\\FirefoxInstance.txt"	-Dwebdriver.chrome.logfile="D:\\ChromeInstance.txt" -Dwebdriver.ie.logfile="D:\\IEInstance.txt"
 ```
 `browser Instance INFO:` browserName=chrome, version=53.0, maxinstance=1, platform=WINDOWS Command Line parameters with [System Property](http://docs.oracle.com/javase/6/docs/technotes/tools/windows/java.html) values -Dproperty=value -D[chrome](http://chromedriver.storage.googleapis.com/index.html)=[driverAddress](http://chromedriver.storage.googleapis.com/) (If value is a string that contains spaces, you must enclose the string in double quotes)
+
+**Node registration with a JSON configuration file.**
+```java
+D:\SeleniumJar_Source>java -jar selenium-server-standalone-2.53.0.jar -role node 
+-hub http://127.0.0.1:4454/grid/register 
+-nodeConfig registerNode.json 
+-Dwebdriver.chrome.driver="D:\\Drivers\\chromedrivers\\2.24\\chromedriver.exe" 
+-Dwebdriver.ie.driver="D:\\Drivers\\IEDrivers\\iedriver64\\IEDriverServer.exe" 
+-Dwebdriver.firefox.logfile="D:\\FirefoxInstance.txt" 
+-Dwebdriver.chrome.logfile="D:\\ChromeInstance.txt" 
+-Dwebdriver.ie.logfile="D:\\IEInstance.txt"
+```
+
+**JSON FILE:** [registerNode.json]
+
+```json
+{
+  "capabilities":
+      [
+        {
+          "browserName": "firefox",
+		  "version": "39.0",
+		  "firefox_binary": "C:\Program Files (x86)\Mozilla Firefox\firefox.exe",
+          "maxInstances": 5,
+          "seleniumProtocol": "WebDriver"
+        },
+        {
+          "browserName": "chrome",
+		  "version": "54.0",
+          "maxInstances": 5,
+          "seleniumProtocol": "WebDriver"
+        },
+        {
+          "browserName": "internet explorer",
+		  "version": "11",
+          "maxInstances": 1,
+          "seleniumProtocol": "WebDriver"
+        }
+      ],
+  "configuration":
+  {
+    "proxy": "org.openqa.grid.selenium.proxy.DefaultRemoteProxy",
+    "maxSession": 5,
+    "port": 5555,
+    "host": "127.0.0.1",
+    "register": true,
+    "registerCycle": 5000,
+    "hubPort": 4454,
+    "hubHost": "127.0.0.1"
+  }
+}
+```
+
 
 ![GRID HUB](https://github.com/Yash-777/Selenium/blob/master/GRID.png?raw=true)
 
