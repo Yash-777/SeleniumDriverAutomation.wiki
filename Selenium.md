@@ -171,19 +171,34 @@ public class SocketServer {
 
 **NOTE:** Place the browser related drivers in Class Path.
 
-```javascript
-       
-    Requests:
-    http://127.0.0.1:4454/wd/hub/session
-    	/123...[SESSIONID]
-    		/url
-    		{ "url" : "http://demo.opencart.com/index.php?route=account/login" }
-    
-    	
-    		/execute
-    		{ "script" : "document.querySelectorAll( arguments[0] )[0].click();", "args" : ['input.btn'] }
+[JsonWireProtocol](https://github.com/Yash-777/SeleniumSource/wiki/JsonWireProtocol)
 
+| HTTP Method | Path | Summary |
+| :---  | :---: | :--- |
+| POST   | [/session](https://github.com/Yash-777/SeleniumSource/wiki/JsonWireProtocol#session) | Create a new session. |
+| POST | [/session/:sessionId/url](https://github.com/Yash-777/SeleniumSource/wiki/JsonWireProtocol#sessionsessionidurl)| Navigate to a new URL. |
+
+Requests:
+```javascript
+http://127.0.0.1:4454/wd/hub/session/:sessionId
+/url 
+	{ "url" : "http://demo.opencart.com/index.php?route=account/login" }
 ```
+
+| HTTP Method | Path | Summary |
+| :---  | :---: | :--- |
+| GET | [/session/:sessionId/screenshot](https://github.com/Yash-777/SeleniumSource/wiki/JsonWireProtocol#sessionsessionidscreenshot) | Take a screenshot of the current page. |
+| POST | [/session/:sessionId/execute](https://github.com/Yash-777/SeleniumSource/wiki/JsonWireProtocol#sessionsessionidexecute) | Inject a snippet of JavaScript into the page for execution in the context of the currently selected frame. |
+
+Requests:
+```javascript
+http://127.0.0.1:4454/wd/hub/session/:sessionId
+/execute 
+	{ "script" : "document.querySelectorAll( arguments[0] )[0].click();", "args" : ['input.btn'] } 
+	(OR)
+	{ "script" : "document.querySelectorAll('input.btn')[0].click();", "args" : [] }
+```
+
 
 --------------------------------------------------------------------------------
 
