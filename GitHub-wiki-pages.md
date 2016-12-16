@@ -169,4 +169,15 @@ To include a pipe <kbd>\|</kbd> as content within your cell, use a <kbd>\\</kbd>
 | Italic | <kbd>* *</kbd> or <kbd>_ _</kbd> | command/control + i | <kbd>`*This text is italicized*`</kbd> | *This text is italicized* |
 | Strikethrough | <kbd>~~ ~~</kbd> |  | <kbd>`~~This was mistaken text~~`</kbd> | ~~This was mistaken text~~ |
 
+#### Check Box data
+
+```sh
+- [x] Selected Data
+- [ ] Non selected Data
+- [ ] Non selected Data
+```
+- [x] Selected Data
+- [ ] Non selected Data
+- [ ] Non selected Data
+
 #### [Raw Git](https://rawgit.com/)
