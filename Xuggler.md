@@ -147,8 +147,20 @@ public class CaptureScreenToFile {
 }
 ```
 
+* Xuggler Audio, video Recorder [example](https://www.daniweb.com/programming/software-development/threads/499409/xuggler-audio-recorder-not-working-and-video-longer-than-it-should-be)
+* In order to merge Audio and Video files together use [ConcatenateAudioAndVideo](http://stackoverflow.com/a/11878372/5081877)
+* To play FLV-Video-Media-Content use [FLV-Media-Player](http://www.flv-media-player.com/)
+
 * [IMediaReader](https://github.com/artclarke/xuggle-xuggler/blob/master/src/com/xuggle/mediatool/demos/DecodeAndCaptureFrames.java)
 
 **Xuggler Status:**
 
 Xuggler is on hiatus as no one is actively developing it anymore. Sorry. That said, you can always find the [source code](https://github.com/artclarke/xuggle-xuggler/releases) and start hacking yourself. Good luck!
+
+#### FFmpeg
+
+[FFmpeg](https://ffmpeg.zeranoe.com/builds/) is the leading multimedia framework to decode, encode, transcode, mux, demux, stream, filter and play. FFmpeg supports a wide variety of video formats and can utilize hardware acceleration to minimize conversion time.
+
+```cmd
+ffmpeg -i IMediaWriterAudio.mp3 -i IMediaWriterVedio.mp4 -acodec copy -vcodec copy IMediaWriterAudioVedio.mp4
+```
