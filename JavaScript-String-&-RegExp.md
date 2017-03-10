@@ -58,3 +58,17 @@ console.log('HTML:', element.innerHTML);
 var JS = (element.innerHTML).replace('&amp;', '&');
 console.log(JS);
 ```
+
+-------
+[Regex quick reference](http://rubular.com/)
+
+|  |  |  | | | |
+|:---: |:---|:---: |:---|:---: |:---|
+| [abc] |	A single character of: a, b, or c|.|	Any single character|(...)	|Capture everything enclosed|
+|[^abc]|	Any single character except: a, b, or c|\s|	Any whitespace character| (a\b) |	a or b |
+|[a-z]|	Any single character in the range a-z|\d|	Any digit|a?|	Zero or one of a|
+|[a-zA-Z]|	Any single character in the range a-z or A-Z|\D	|Any non-digit|a*	|Zero or more of a|
+|^|	Start of line|\w	|Any word character (letter, number, underscore)|a+	|One or more of a|
+|$|	End of line|\W|	Any non-word character|a{3}	|Exactly 3 of a|
+|\A|	Start of string|\b|	Any word boundary|a{3,}	|3 or more of a|
+|\z|	End of string| | | a{3,6}|	Between 3 and 6 of a|
