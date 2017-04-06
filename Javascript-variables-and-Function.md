@@ -13,26 +13,26 @@
 *Javascript is called loosely typed language. Which means Javascript variables can hold value of any [Data-Type][3]. Javascript automatically takes care of changing the variable-type based on the value/literal provided during runtime.*
 
 ```Javascript 
-    global_Page = 10;                                               var global_Page;      « undefined
-    	« Integer literal, Number Type.   -------------------      	global_Page = 10;     « Number         
-    global_Page = 'Yash';                 |   Interpreted   |      	global_Page = 'Yash'; « String
-    	« String literal, String Type.    «       AS        «      	global_Page = true;   « Boolean 
-    var global_Page = true;               |                 |      	global_Page = function (){          « function
-        « Boolean Type                    -------------------                 var local_functionblock;  « undefined
-    global_Page = function (){                                                local_functionblock = 777;« Number
-    	var local_functionblock = 777;                              };  
-    	// Assigning function as a data.
-    };	
+global_Page = 10;                                                       var global_Page;      « undefined
+	« Integer literal, Number Type.       -------------------      	global_Page = 10;     « Number         
+global_Page = 'Yash';                         |   Interpreted   |      	global_Page = 'Yash'; « String
+	« String literal, String Type.        «       AS        «      	global_Page = true;   « Boolean 
+var global_Page = true;                       |                 |      	global_Page = function (){      « function
+	« Boolean Type                        -------------------             var local_functionblock;  « undefined
+global_Page = function (){                                                local_functionblock = 777;k;  « Number
+	var local_functionblock = 777;                                  };  
+	// Assigning function as a data.
+};	
 ```
   
 **Function**
 ```Javascript 
-    function Identifier_opt ( FormalParameterList_opt ) { 
-          FunctionBody | sequence of statements
-    	  
-    	  « return;  Default undefined
-    	  « return 'some data';
-    }
+function Identifier_opt ( FormalParameterList_opt ) { 
+	FunctionBody | sequence of statements
+
+	« return;  Default undefined
+	« return 'some data';
+}
 ```
    
 
@@ -47,95 +47,97 @@
 **Function Declaration**
 
 ```Javascript 
-    function globalAccess() {                                  function globalAccess() {      
-    }                                  -------------------     }
-    globalAccess();                    |                 |     function globalAccess() { « Re-Defined / overridden.
-    localAccess();                     «   Hoisted  As   «         function localAccess() {
-    function globalAccess() {          |                 |         }
-    	 localAccess();                -------------------         localAccess(); « function accessed with in globalAccess() only.
-    	 function localAccess() {                              }
-    	 }                                                     globalAccess();
-    }                                                          localAccess(); « ReferenceError as the function is not defined
+function globalAccess() {                                  function globalAccess() {      
+}                                  -------------------     }
+globalAccess();                    |                 |     function globalAccess() { « Re-Defined / overridden.
+localAccess();                     «   Hoisted  As   «         function localAccess() {
+function globalAccess() {          |                 |         }
+	 localAccess();            -------------------         localAccess(); « function accessed with in globalAccess() only.
+	 function localAccess() {                          }
+	 }                                                 globalAccess();
+}                                                          localAccess(); « ReferenceError as the function is not defined
 ```
    
 
 **Function Expression**
 ```Javascript 
             10;   				« literal
-           (10);  				« Expression  			    (10).toString() -> '10'
-    var a;                      
-    	a = 10;   				« Expression var              a.toString()  -> '10'
-    (function invoke() {        « Expression Function
-     console.log('Self Invoking');        				(function () {
-    });											  				      }) () -> 'Self Invoking'
-    
-    var f; 
-        f = function (){        « Expression var Function
-    	console.log('var Function');                                   f ()  -> 'var Function'
-    	};
+	   (10);  				« Expression  		(10).toString() -> '10'
+var a;                      
+	a = 10;   				« Expression var          a.toString()  -> '10'
+(function invoke() {                            « Expression Function
+ console.log('Self Invoking');        				    (function () {
+});									         }) () -> 'Self Invoking'
+
+var f; 
+    f = function () {                           « Expression var Function
+	console.log('var Function');                                f ()  -> 'var Function'
+    };
 ```
 
 *Function assigned to variable Example:*
 ```Javascript 
-    (function selfExecuting(){
-    	console.log('IIFE - Immediately-Invoked Function Expression');
-    }());
-    
-    var anonymous = function (){
-    	console.log('anonymous function Expression');
-    };
-    
-    var namedExpression = function for_InternalUSE(fact){
-    	if(fact === 1){
-    		return 1;
-    	}
-    
-    	var localExpression = function(){
-    		console.log('Local to the parent Function Scope');
-    	};
-    	globalExpression = function(){ 
-    		console.log('creates a new global variable, then assigned this function.');
-    	};
-    	
-    	//return; //undefined.
-    	return fact * for_InternalUSE( fact - 1);	
-    };
-    
-    namedExpression();
-    globalExpression();
+(function selfExecuting(){
+	console.log('IIFE - Immediately-Invoked Function Expression');
+}());
+
+var anonymous = function (){
+	console.log('anonymous function Expression');
+};
+
+var namedExpression = function for_InternalUSE(fact){
+	if(fact === 1){
+		return 1;
+	}
+
+	var localExpression = function(){
+		console.log('Local to the parent Function Scope');
+	};
+	globalExpression = function(){ 
+		console.log('creates a new global variable, then assigned this function.');
+	};
+	
+	//return; //undefined.
+	return fact * for_InternalUSE( fact - 1);	
+};
+
+namedExpression();
+globalExpression();
 
 
 javascript interpreted as
 
-    var anonymous;
-    var namedExpression;
-    var globalExpression;
-    
-    anonymous = function (){
-    	console.log('anonymous function Expression');
-    };
-    
-    namedExpression = function for_InternalUSE(fact){
-    	var localExpression;
-    	
-    	if(fact === 1){
-    		return 1;
-    	}
-    	localExpression = function(){
-    		console.log('Local to the parent Function Scope');
-    	};
-    	globalExpression = function(){ 
-    		console.log('creates a new global variable, then assigned this function.');
-    	};
-    	
-    	return fact * for_InternalUSE( fact - 1);	 // DEFAULT UNDEFINED.
-    };
-    
-    namedExpression(10);
-    globalExpression();
+var anonymous;
+var namedExpression;
+var globalExpression;
+
+anonymous = function (){
+	console.log('anonymous function Expression');
+};
+
+namedExpression = function for_InternalUSE(fact){
+	var localExpression;
+	
+	if(fact === 1){
+		return 1;
+	}
+	localExpression = function(){
+		console.log('Local to the parent Function Scope');
+	};
+	globalExpression = function(){ 
+		console.log('creates a new global variable, then assigned this function.');
+	};
+	
+	return fact * for_InternalUSE( fact - 1);	 // DEFAULT UNDEFINED.
+};
+
+namedExpression(10);
+globalExpression();
 ``` 
 
  [jsperf][6]
+
+
 
 
   [1]: http://www.sitepoint.com/back-to-basics-javascript-hoisting/
@@ -199,4 +201,47 @@ Output of the above script comes like this.
  selfinvoking function with function as a parameter 
 « String :  Yash-777 
  Function :  json key function expression
+```
+
+#### [Lexical scoping:](http://stackoverflow.com/questions/1047454/what-is-lexical-scope)
+
+Variables declared outside of a function are global variables and are visible everywhere in a JavaScript program.
+Variables declared inside a function have function scope and are visible only to code that appears inside that function
+
+```javascript
+var scope = "I am global";
+function whatismyscope(){
+   var scope = "I am just a local";
+   function func() {return scope;}
+   return func;
+}
+
+whatismyscope()()
+```
+First it checks for the variable value inside the current scope, if not available searches in parent scope and so on..
+If the variable value is not available on any of the scope then the value is 'undefined'.
+
+#### [closures](https://en.wikipedia.org/wiki/Closure_(computer_programming)) (also lexical closures or function closures): closure's copies are function with preserved data.
+
+Each closure's copies are created to a function with their own free values or references(variables that are used locally, but defined in an enclosing scope).
+A closure—unlike a plain function—allows the function to access those captured variables through the closure's copies of their values or references,
+even when the function is invoked outside their scope.
+
+```javascript
+function startAt(x) {
+   function incrementBy(y){
+	return x + y;
+   }
+
+   return incrementBy;
+}
+var closureCopie1 = startAt(1)
+var closureCopie2 = startAt(5)
+
+
+console.dir( closureCopie1 )
+console.dir( closureCopie2 )
+
+console.log('Defining values in Enclosing function scope : ', closureCopie1(5));
+console.log('Defining values in Enclosing function scope : ', closureCopie2(7));
 ```
