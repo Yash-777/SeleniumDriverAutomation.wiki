@@ -203,20 +203,73 @@ Output of the above script comes like this.
  Function :  json key function expression
 ```
 
+#### The Global Object
+When a function is called without an owner object, the value of this becomes the global object.
+
+In a web browser the global object is the browser window.
+
+> Note that this is not a variable. It is a keyword. You cannot change the value of this.
+```javascript
+function thiskeyword() {
+	var a = 10;
+	function b() {
+		for(var i = 0; i < arguments.length; i++) {
+			console.log('arguments[',i,'] : ', arguments[i]);
+		}
+		this.a = 20;
+		console.log('Global Val: ', window.a);
+		console.log('Local Scope Val : ', a);
+	}
+	b(10, 20);
+	console.log('Global Val: ', window.a);
+	console.log('Local Scope Val : ', a);
+	
+	a = this.a = 40;
+	console.log('Global Val: ', window.a);
+	console.log('Local Scope Val : ', a);
+}
+thiskeyword();
+```
+
+#### Invoking a Function with a Function Method
+In JavaScript, functions are objects. JavaScript functions have properties and methods.
+
+call() and apply() are predefined JavaScript function methods. Both methods can be used to invoke a function,
+and both methods must have the owner object as first parameter.
+
+```javascript
+function myFunction(a, b) {
+    return a * b;
+}
+var myObjectPar = myFunction.call(myObjectPar, 10, 2);     // Will return 20
+
+myArray = [10, 2];
+var myObjectArr = myFunction.apply(myObjectArr, myArray);  // Will also return 20
+```
+Both methods take an owner object as the first argument. The only difference is that call() 
+takes the function arguments separately, and apply() takes the function arguments in an array.
+
 #### [Lexical scoping:](http://stackoverflow.com/questions/1047454/what-is-lexical-scope)
 
 Variables declared outside of a function are global variables and are visible everywhere in a JavaScript program.
 Variables declared inside a function have function scope and are visible only to code that appears inside that function
 
 ```javascript
-var scope = "I am global";
-function whatismyscope(){
-   var scope = "I am just a local";
-   function func() {return scope;}
-   return func;
+var scope = "I am global"; // Global Scope Variable Declaration
+var globalDec = "Global Scope - Variable Declaration";
+function whatismyscope() {
+   var scope = "I am just a local"; // Function Scope Variable Declaration, Declarion Hoist to top of its scope.
+   console.log('Lexcal Scope : ', scope);
+   globalDec = "Global Scope - Variable Assignment";
 }
+whatismyscope();
+console.log('Global Scope : ', scope);
+console.log('Variable Declaration & Assignment : ', globalDec );
 
-whatismyscope()()
+Output:
+Lexcal Scope :  I am just a local
+Global Scope :  I am global
+Variable Declaration & Assignment :  Global Scope - Variable Assignment
 ```
 First it checks for the variable value inside the current scope, if not available searches in parent scope and so on..
 If the variable value is not available on any of the scope then the value is 'undefined'.
