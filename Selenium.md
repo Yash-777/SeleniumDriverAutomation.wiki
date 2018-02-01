@@ -1,22 +1,22 @@
-Selenium is one of the most popular automation testing framework  to automate web-applications  on java script enabled browsers.  
-Selenium is designed in a way to test GUI[Elements position] and functional[entering text, on-click navigation, mouse over events… ] aspects of web application based on Application's DOM.
+Selenium is one of the most popular automation testing framework to automate web-applications on javascript enabled browsers.  
+Selenium is designed in a way to test GUI[Elements position] and functional[entering text, on-click navigation, mouse over events… ] aspects of the web application based on Application's DOM.
 
-It's features are
-* cross Browser compatibility ( Firefox, chrome, Internet Explorer, Safari, etc…)
+It features are
+* Cross Browser compatibility ( Firefox, Chrome, Internet Explorer, Safari, etc…)
 * platform compatibility (Windows, Mac OS, Linux etc.)
 
-Due to its existence in the open source community, it has become one of the most accepted tools among-st the testing professionals.
+Due to its existence in the open source community, it has become one of the most accepted tools amongst the testing professionals.
 * it's free and open source.
 * have a large user base and helping communities.
 
-Selenium is not just a single tool or a utility, rather a package of several testing tools and for the same reason it is referred to as a Suite. Each of these tools is designed to cater different testing and test environment requirements.
+Selenium is not just a single tool or a utility, rather a package of several testing tools and for the same reason, it is referred to as a Suite. Each of these tools is designed to cater different testing and test environment requirements.
 * supports distributed testing.
 
-The suite package constitutes of the following sets of tools: 
+The suite package constitutes the following sets of tools: 
 
-| Selenium Integrated Development Environment (IDE) | Selenium Remote Control (RC) | Selenium WebDriver leatest tool | Selenium Grid |
+| Selenium Integrated Development Environment (IDE) | Selenium Remote Control (RC) | Selenium WebDriver latest tool | Selenium Grid |
 | :---         |     :---:      |     :---:      |          ---: |
-| It is implemented as a Firefox extension, and allows you to record, edit, and debug tests.   | Selenium RC is a server that allows user to create test scripts in a desired programming language.    | WebDriver is a different tool altogether that has various advantages over Selenium RC. WebDriver directly communicates with the web browser and uses its native compatibility to automate.   | Selenium Grid is used to distribute your test execution on multiple platforms and environments concurrently.    |
+| It is implemented as a Firefox extension, and allows you to record, edit, and debug tests.   | Selenium RC is a server that allows the user to create test scripts in the desired programming language.    | WebDriver is a different tool altogether that has various advantages over Selenium RC. WebDriver directly communicates with the web browser and uses its native compatibility to automate.   | Selenium Grid is used to distribute your test execution on multiple platforms and environments concurrently.    |
 | supports only Firefox   | It allows executing test scripts with a varied range of versions of Mozilla Firefox, Google Chrome, Internet Explorer and Opera.     | Same as RC    | Same as RC  |
 | Selenium IDE includes the entire Selenium Core, allowing you to easily and quickly record and play back tests in the actual environment that they will run in.  | It doesn't support record and playback feature   | Same as RC   | Same as RC   |
 
@@ -75,7 +75,7 @@ Writing debug logs to D:\SeleniumDriverAutomation\Drivers\log\standalone_NONGRID
 
  - **`RC `**[`(Selenium interface)`](https://github.com/Yash-777/SeleniumSource/blob/master/java/client/src/com/thoughtworks/selenium/Selenium.java)**`- IP:Port/selenium-server`**:
 
-**[Selenium](https://en.wikipedia.org/wiki/Selenium_(software)) Remote Control ( [RC](http://www.seleniumhq.org/docs/05_selenium_rc.jsp#using-the-java-client-driver) ) requires server to be started before executing the test scripts.** RC server injects **Selenium core (JavaScript)** into the browser. The core (daemon process) receives commands from server by your test scripts and executes them in browser then results to your program. But cannot handle moving mouse cursors & mobile execution.
+**[Selenium](https://en.wikipedia.org/wiki/Selenium_(software)) Remote Control ( [RC](http://www.seleniumhq.org/docs/05_selenium_rc.jsp#using-the-java-client-driver) ) requires server to be started before executing the test scripts.** RC server injects **Selenium core (JavaScript)** into the browser. The core (daemon process) receives commands from a server by your test scripts and executes them in a browser then results to your program. But cannot handle moving mouse cursors & mobile execution.
 
 Java Client Driver:	
 Client-Configures your browser to use the Selenium Server as an HTTP proxy and passes browser commands to server through `"/selenium-server/RemoteRunner.html?sessionId=1234"`, clients may send Driver **Command requests** to selenium server over HTTP as follows:
@@ -86,7 +86,7 @@ URL like : chrome://src/content/RemoteRunner.html?sessionId=197059bf9da94d5fada1
 
 ![RC_SeleniumInterface](https://raw.githubusercontent.com/Yash-777/SeleniumDriverAutomation/master/images/wiki/RC_SeleniumINterface.png)
 
-Code & Requests: RC Server continuously runs. we create daemon and from that communicate with browser.
+Code & Requests: RC Server continuously runs. we create a daemon and from that communicate with the browser.
 ```java
 public class SeleniumRC_SeleniumInterface {
 	
@@ -321,4 +321,8 @@ public class SeleniumRC_GRID {
 	}
 }
 ```
+![Grid Work Flow](http://i.stack.imgur.com/pzMqc.png)
 
+@see
+ * [Selenium using Java: Start Hub Server and register Nodes with Hub](https://stackoverflow.com/a/46320490/5081877)
+ * [Running Standalone Selenium Server](https://stackoverflow.com/a/39640250/5081877)
