@@ -1,4 +1,4 @@
-Selenium is one of the most popular automation testing framework to automate web-applications on javascript enabled browsers.  
+Selenium is one of the most popular automation testing frameworks to automate web-applications on javascript enabled browsers.  
 Selenium is designed in a way to test GUI[Elements position] and functional[entering text, on-click navigation, mouse over events… ] aspects of the web application based on Application's DOM.
 
 It features are
@@ -235,13 +235,17 @@ Running as a grid node:
 -------------------------------
 Usage: java -jar selenium-server.jar -role node [options]
 
-java -jar selenium-server-standalone-2.53.0.jar -port 4456 -role node -hub http://localhost:4454/grid/register 
--browser  "browserName=firefox, version=39.0, firefox_binary=C:\Program Files (x86)\Mozilla Firefox\firefox.exe, maxinstance=2, platform=WINDOWS" 
+java -jar selenium-server-standalone-2.53.0.jar -host 127.0.0.1 -port 4456 -role node
+-hub http://localhost:4454/grid/register -hubHost 127.0.0.1 -hubPort 4454 
+-browser "browserName=firefox, version=39.0, firefox_binary=C:\Program Files (x86)\Mozilla Firefox\firefox.exe, maxinstance=2, platform=WINDOWS" 
 -browser  "browserName=chrome, version=54.0, platform=WINDOWS" 
 -browser  "browserName=internet explorer, version=11, platform=WINDOWS" 
 -Dwebdriver.ie.driver="D:\\Drivers\\IEDrivers\\iedriver64\\IEDriverServer.exe" 
 -Dwebdriver.chrome.driver="D:\\Drivers\\chromedrivers\\2.24\\chromedriver.exe" 
--Dwebdriver.firefox.logfile="D:\\FirefoxInstance.txt"	-Dwebdriver.chrome.logfile="D:\\ChromeInstance.txt" -Dwebdriver.ie.logfile="D:\\IEInstance.txt"
+-Dwebdriver.firefox.logfile="D:\\FirefoxInstance.txt" 
+-Dwebdriver.chrome.logfile="D:\\ChromeInstance.txt"
+-Dwebdriver.ie.logfile="D:\\IEInstance.txt"
+
 ```
 `browser Instance INFO:` browserName=chrome, version=53.0, maxinstance=1, platform=WINDOWS Command Line parameters with [System Property](http://docs.oracle.com/javase/6/docs/technotes/tools/windows/java.html) values -Dproperty=value -D[chrome](http://chromedriver.storage.googleapis.com/index.html)=[driverAddress](http://chromedriver.storage.googleapis.com/) (If value is a string that contains spaces, you must enclose the string in double quotes)
 
