@@ -1,3 +1,5 @@
+##### Chrome Extension Framework
+
 A [browser extension](https://developer.chrome.com/extensions) is a plug-in that extends the functionality of a web browser with additional features, modify web pages, and integrate your browser with the other services you use. They are built on web technologies such as HTML, JavaScript, and CSS.
 
 Each extension has the following files:
@@ -27,29 +29,39 @@ _Every extension has a JSON-formatted manifest file, named `manifest.json`, that
 {
   "name" : "My Extension with Table of data",
   "short_name": "My Extension",
+
+  // Get the data from folder `_locales/en/messages.json`
   "default_locale": "en",
   "description": "__MSG_application_description__",
+
+  // Invalid value for homepage url: '[]'.
   "homepage_url": "http://www.webclipdrop.io",
+
+  // which is used in the extensions management page (chrome://extensions).
+  // You can also specify a 16x16 icon to be used as the favicon for an extension's pages.
+  // Icons should generally be in PNG format, because PNG has the best support for transparency.
   "icons": {
-    "48": "icon_48.png",
-    "128": "icon_128.png"
+    "16": "images/github_16.png",
+    "20": "images/github_20.png"
   },
   "version": "1.0",
   "manifest_version": 2,
   "minimum_chrome_version": "57",
-    "update_url": "http://*.google.com/service/update2/crx",
-
+    "update_url": "https://clients2.google.com/service/update2/crx"
+  // Could not load extension icon 'images/github_20.ico'.
   "browser_action": {
     "default_icon": {
-      "19": "images/icon-19.png",
-      "38": "images/icon-38.png"
+      "16": "images/github_16.png",
+      "20": "images/github_20.png"
     },
-    "default_title": "Text for chrome™",
-    "default_popup" : "/pathFolder/mypopup.html"
+    "default_title": "Toggle Text for chrome Extension",
+    "default_popup" : "src/mypopup.html"
   },
-   
+  // Must specify one of background.page or background.scripts to use background.persistent.
+  // The background.page and background.scripts properties cannot be used at the same time.
+  // The 'webRequest' API cannot be used with event pages. "persistent": false,
   "background": {
-    "page": "html/background.html",
+    // "page": "html/background.html",
     "persistent": false,
     "scripts": ["background.js"]
   },
@@ -67,19 +79,21 @@ _Every extension has a JSON-formatted manifest file, named `manifest.json`, that
   // and must be 'whitelisted' for use via this property. When an extension uses the 'webRequest' or 'declarativeWebRequest' 
   // APIs to redirect a public resource request to a resource that is not web accessible, such request is also blocked.
   "web_accessible_resources": [
-    "/src/*",
-    "/bower_components/*",
-    "/images/*",
-    "/pathFolder/*"
+    "src/*",
+    "bower_components/*",
+    "images/*"
   ],
+  // Content scripts are files that run in the context of web pages. By using the standard Document Object Model (DOM),
+  // they are able to read details of the web pages the browser visits, make changes to them and pass information to their parent extension.
+
+  // Invalid value for 'content_scripts[0].run_at'. Use any one form "document_start" (or) "document_end"
+  // Could not load javascript 'scripts/lib/jquery.min.js' for content script. Make Sure all are available
   "content_scripts": [
     {
       "matches": ["http://*/*", "https://*/*", "\u003Call_urls>"],
-      "js": [ "scripts/lib/jquery.min.js", "scripts/common/options.js", "scripts/common/utils.js",
-              "lib/utils.js", "lib/vue.js", "content/content.js", "lib/xpath.js"
-            ],
-      "css": ["content/content.css"],
-      "run_at": "document_start (or) document_end"
+      "js": [ "src/jquery.js", "src/popup.js", "lib/utils.js", "lib/xpath.js" ],
+      "css": ["src/popup.css"],
+      "run_at": "document_start"
     }
   ],
   // "content_security_policy": "script-src 'self'; object-src 'self'",
@@ -88,6 +102,44 @@ _Every extension has a JSON-formatted manifest file, named `manifest.json`, that
   "incognito": "spanning"
 }
 ```
+
+`Main Extension Folder/_locales/en/messages.json` locale messages as description message which is used in the extensions management page (chrome://extensions).
+```json
+{
+   "application_description": {
+      "message": "chrome://extensions/: You can view this descriptor text over manage extension."
+   }
+}
+```
+
+`mypopup.html` « PopUP HTML [Dimensions](https://stackoverflow.com/a/8983678/5081877) « 800px wide x 600px high.
+```html
+<!doctype html>
+<html>
+   <head>
+      <meta charset="UTF-8">
+      <title>Sample Extension</title>
+      <!-- <link href="https://assets-cdn.github.com/favicon.ico" type="image/x-icon" rel="shortcut icon"> -->
+      <script type="text/javascript" src="popup.js"></script>
+      <link href="popup.css" rel="stylesheet" type="text/css" media="all">
+   </head>
+   <body>
+    <!-- ... -->
+   </body>
+</html>
+```
+
+`popup.css` if you use this css file name in content_scripts. Below CSS will affect the Web-Application you are loading to avoid this remove this file from `content_scripts « "css": ["src/popup.css"]`
+
+```css
+@CHARSET "ISO-8859-1";
+body {
+	height : 250px;
+	width : 500px;
+	background: #fff;
+}
+```
+
 [Web APIs](https://developer.chrome.com/extensions/api_other)<br />
 In addition to the `chrome.* APIs`, extensions can use all the APIs that the browser provides to web pages and apps. If the browser doesn't support an API you want to use, you can bundle additional API libraries into your extension.
 
@@ -117,9 +169,3 @@ Referenced Extensions:
  * [WebClipDrop - Capture Data & Fill Forms Easy](https://www.webclipdrop.io/)
 
 -----
-
-Browser speed test « A browser speed test is a computer benchmark that scores the performance of a web browser, by measuring the browser's efficiency in completing a predefined list of tasks.
-<br />
-[`SunSpider`](https://webkit.org/perf/sunspider/sunspider.html) is a benchmark suite that aims to measure JavaScript performance on tasks relevant to the current and near future use of JavaScript in the real world, such as encryption and text manipulation. The suite further attempts to be balanced and statistically sound
-
-SunSpider is no longer maintained. We recommend [JetStream](http://browserbench.org/JetStream/), which tests the JavaScript techniques used by advanced web applications.
