@@ -28,7 +28,7 @@ _Every extension has a JSON-formatted manifest file, named `manifest.json`, that
 ```json
 {
   "name" : "My Extension with Table of data",
-  "short_name": "My Extension",
+  "short_name": "__MSG_app_shotname__",
 
   // Get the data from folder `_locales/en/messages.json`
   "default_locale": "en",
@@ -108,6 +108,9 @@ _Every extension has a JSON-formatted manifest file, named `manifest.json`, that
 {
    "application_description": {
       "message": "chrome://extensions/: You can view this descriptor text over manage extension."
+   },
+   "app_shortname": {
+      "message": "Chrome Web Store Payments"
    }
 }
 ```
@@ -120,13 +123,19 @@ _Every extension has a JSON-formatted manifest file, named `manifest.json`, that
       <meta charset="UTF-8">
       <title>Sample Extension</title>
       <!-- <link href="https://assets-cdn.github.com/favicon.ico" type="image/x-icon" rel="shortcut icon"> -->
-      <script type="text/javascript" src="popup.js"></script>
       <link href="popup.css" rel="stylesheet" type="text/css" media="all">
    </head>
    <body>
     <!-- ... -->
+      <script type="text/javascript" src="popup.js"></script>
    </body>
 </html>
+```
+
+popup.js
+
+```javascript
+(function loadJSFileTest() { console.log("File Loaded Successfully."); })();
 ```
 
 `popup.css` if you use this css file name in content_scripts. Below CSS will affect the Web-Application you are loading to avoid this remove this file from `content_scripts « "css": ["src/popup.css"]`
