@@ -9,7 +9,8 @@ Each extension has the following files:
  * Optional: One or more JavaScript files
  * Optional: Any other files your extension needs—for example, image files
 
-[Webstore Hosting and Updating](https://developer.chrome.com/extensions/hosting)<br />
+[Webstore Hosting and Updating](https://developer.chrome.com/extensions/hosting)
+<br />
 All extensions are distributed to users as a special ZIP file with a .crx suffix. Extensions hosted in the Chrome Web Store are uploaded through the Developer Dashboard as .zip files. The publishing process automatically converts the .zip into a .crx file.
 
 <br />User interfaces should be minimal and have intent.
