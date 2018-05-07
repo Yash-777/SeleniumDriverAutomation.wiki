@@ -168,6 +168,23 @@ Standard [**JavaScript APIs**](https://developer.chrome.com/extensions/api_index
 
 ----
 
+A [content script](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/Content_scripts) is a part of your extension that runs in the context of a particular web page (as opposed to background scripts which are part of the extension, or scripts which are part of the web site itself, such as those loaded using the <script> element).
+
+[Background scripts](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/Anatomy_of_a_WebExtension#Background_scripts) can access all the WebExtension JavaScript APIs, but they can't directly access the content of web pages. So if your extension needs to do that, you need content scripts.
+
+ * [Chrome Extension background scripts aren't being loaded](https://stackoverflow.com/a/15392125/5081877)
+ First you can't view the background page like a regular html page. The only way is to view its contents with the Chrome Developer Tools.
+![](https://i.stack.imgur.com/axlOb.png)
+just click on generated_background_page.html in the extensions section of your browser.
+<br />
+Second use the `console.log()` statement to log messages.
+
+ * extensions::extension:106 Uncaught Error: [sendRequest](https://developer.chrome.com/extensions/extension#method-sendRequest) and onRequest are obsolete. Please use [sendMessage](https://developer.chrome.com/extensions/runtime#method-sendMessage) and onMessage instead.
+  <br />  at Event.extension.onRequest.addListener (extensions::extension:106)
+  <br />  at background.js:14
+
+----
+
  * `chrome-extension://` to see list of used extension by the user.
  <br /> `C:\Users\{user}\AppData\Local\Google\Chrome\User Data\Default\Extensions`
  <br /> `c:\Program Files (x86)\Google\Chrome\Application\<VERSION>\Extensions\`
@@ -175,13 +192,15 @@ Standard [**JavaScript APIs**](https://developer.chrome.com/extensions/api_index
 
 -----
 
-Referenced Extensions:
+Referenced Extensions: [Selenium IDE](https://stackoverflow.com/questions/8797273/does-google-chrome-work-with-selenium-ide-as-firefox-does)
  * [WebClipDrop - Capture Data & Fill Forms Easy](https://www.webclipdrop.io/)
+ * [Scirocco recorder for chrome™](https://chrome.google.com/webstore/detail/scirocco-recorder-for-chr/ibclajljffeaafooicpmkcjdnkbaoiih?hl=en)
+ * [Katalon Automation Recorder Quickstart](https://chrome.google.com/webstore/detail/katalon-recorder-selenium/ljdobmomdgdljniojadhoplhkpialdid/related?utm_source=chrome-ntp-icon)
 
 -----
 Faced Issues:
 
-Uncaught TypeError: Cannot read property ['onClicked' of undefined](https://stackoverflow.com/a/11494436/5081877)
+ * Uncaught TypeError: Cannot read property ['onClicked' of undefined](https://stackoverflow.com/a/11494436/5081877)
 <br />
 However, content scripts have some limitations. They cannot:
 <br /> « Use chrome.* APIs (except for parts of chrome.extension)
@@ -189,3 +208,6 @@ However, content scripts have some limitations. They cannot:
 <br /> « Use variables or functions defined by web pages or by other content scripts
 
 Put it on the background page instead. [Manage Events with Background Scripts](https://developer.chrome.com/extensions/background_pages)
+
+
+
