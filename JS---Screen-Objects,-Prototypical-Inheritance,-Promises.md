@@ -20,6 +20,50 @@ It allows you to associate handlers with an asynchronous action's eventual succe
 
 <img src="https://mdn.mozillademos.org/files/8633/promises.png" alt="">
 
+The promise constructor takes one argument, a callback with two parameters, resolve and reject. Do something within the callback, perhaps async, then call resolve if everything worked, otherwise call reject. Like throw in plain old JavaScript, it's customary, but not required, to reject with an Error object.
+
+```javascript
+var promise = new Promise(function(resolve, reject) {
+  // do a thing, possibly async, then…
+
+  if (/* everything turned out fine */) {
+    resolve("Stuff worked!");
+  }
+  else {
+    reject(Error("It broke"));
+  }
+});
+```
+
+**then()** takes two arguments, a callback for a success case, and another for the failure case. Both are optional, so you can add a callback for the success or failure case only.
+
+```javascript
+promise.then(
+             function(result) {
+                console.log(result); // "Stuff worked!"
+             },
+             function(err) {
+                console.log(err); // Error: "It broke"
+             }
+            )
+       .catch(
+               function (message) {
+                 console.log( error message );
+               }
+             );
+```
+
+There are already implementations of promises in browsers today.
+<br />
+As of Chrome 32, Opera 19, Firefox 29, Safari 8 & Microsoft Edge, promises are enabled by default.
+
+A promise can be:
+
+ * fulfilled - The action relating to the promise succeeded
+ * rejected - The action relating to the promise failed
+ * pending - Hasn't fulfilled or rejected yet
+ * settled - Has fulfilled or rejected
+
 Singel Promise «
 ```javascript
 let myFirstPromise = new Promise(function (resolve, reject) {
