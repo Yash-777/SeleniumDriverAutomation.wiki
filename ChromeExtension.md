@@ -179,3 +179,13 @@ Referenced Extensions:
  * [WebClipDrop - Capture Data & Fill Forms Easy](https://www.webclipdrop.io/)
 
 -----
+Faced Issues:
+
+Uncaught TypeError: Cannot read property ['onClicked' of undefined](https://stackoverflow.com/a/11494436/5081877)
+<br />
+However, content scripts have some limitations. They cannot:
+<br /> « Use chrome.* APIs (except for parts of chrome.extension)
+<br /> « Use variables or functions defined by their extension's pages
+<br /> « Use variables or functions defined by web pages or by other content scripts
+
+Put it on the background page instead. [Manage Events with Background Scripts](https://developer.chrome.com/extensions/background_pages)
