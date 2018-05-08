@@ -1,6 +1,10 @@
 
+<div class="ui_qtext_image_wrapper">
+<img alt="https://www.quora.com/in/Where-can-I-get-a-summer-internship-on-Core-Java-C++-HTML-and-CSS-in-India-for-summer-2015" height="60" src="https://qph.ec.quoracdn.net/main-qimg-5a2f1cba5d464c324872648436b63151.webp" width="60">
+
 <img alt="Java(TM) Web Start" height="44" src="http://www.oracle.com/ocom/groups/public/@otn/documents/digitalasset/146866.gif" width="345">
 
+</div>
 
 The Java Network Launch Protocol ([`JNLP`](https://docs.oracle.com/javase/tutorial/deployment/deploymentInDepth/jnlp.html)) enables an application to be launched on a client desktop by using resources that are hosted on a remote web server. Java Plug-in software and [`Java Web Start`](https://www.java.com/en/download/faq/java_webstart.xml) software are considered JNLP clients because they can launch remotely hosted applets and applications on a client desktop. [wiki](https://en.wikipedia.org/wiki/Java_Web_Start)
 
