@@ -179,6 +179,29 @@ just click on generated_background_page.html in the extensions section of your b
 <br />
 Second use the `console.log()` statement to log messages.
 
+>
+> ```
+>chrome-extension://<Extension ID>
+>"background": {
+>  "persistent": true,
+>  "scripts": ["background.js", "background_scripts/script_files.js"]
+>}
+>```
+> * [Background Console]_generated_background_page.html
+>```
+>"browser_action": {
+>  "default_icon": {
+>    "16": "images/github_16.png",
+>    "20": "images/github_20.png"
+>  },
+>  "default_title": "table",
+>  "default_popup" : "src/mypopup.html"
+>}
+> ```
+> * [Extension PopUP Console]src/mypopup.html
+> * [Appliocation]Console
+>
+
  * extensions::extension:106 Uncaught Error: [sendRequest](https://developer.chrome.com/extensions/extension#method-sendRequest) and onRequest are obsolete. Please use [sendMessage](https://developer.chrome.com/extensions/runtime#method-sendMessage) and onMessage instead.
   <br />  at Event.extension.onRequest.addListener (extensions::extension:106)
   <br />  at background.js:14
@@ -200,14 +223,25 @@ Referenced Extensions: [Selenium IDE](https://stackoverflow.com/questions/879727
 -----
 Faced Issues:
 
- * Uncaught TypeError: Cannot read property ['onClicked' of undefined](https://stackoverflow.com/a/11494436/5081877)
-<br />
+> * Uncaught TypeError: Cannot read property ['onClicked' of undefined](https://stackoverflow.com/a/11494436/5081877)
 However, content scripts have some limitations. They cannot:
 <br /> « Use chrome.* APIs (except for parts of chrome.extension)
 <br /> « Use variables or functions defined by their extension's pages
 <br /> « Use variables or functions defined by web pages or by other content scripts
 
+Solution «
 Put it on the background page instead. [Manage Events with Background Scripts](https://developer.chrome.com/extensions/background_pages)
 
+> * There were warnings when trying to install this extension:
+<br /> « Ignored insecure CSP value "object-src" in directive 'script-src'.
+<br /> « CSP directive 'object-src' must be specified (either explicitly, or implicitly via 'default-src') and must whitelist only secure resources.
 
+Solution «
+The HTTP Content-Security-Policy (CSP) connect-src directive restricts the URLs which can be loaded using script interfaces. The APIs that are restricted are:
+<br /> ping, Fetch, XMLHttpRequest, WebSocket, and EventSource.
 
+In Chrome extension js file if you are using to communicate with you site then White list those URL's in CSP.
+
+```
+  "content_security_policy": "script-src 'self' https://yash.test.com:8443 'unsafe-eval'; object-src 'self' https://yash.test.com:8443"
+```
