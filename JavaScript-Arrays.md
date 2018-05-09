@@ -1,3 +1,8 @@
+
+Chrome Browser Snippets: [Run Snippets Of Code From Any Page](https://developers.google.com/web/tools/chrome-devtools/snippets)
+
+---
+
 [Arrays](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array):
 
 The JavaScript Array object is a global object that is used in the construction of arrays; which are high-level, list-like objects.
