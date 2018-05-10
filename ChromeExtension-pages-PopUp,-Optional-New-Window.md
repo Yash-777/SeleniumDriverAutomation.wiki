@@ -107,10 +107,56 @@ There are two available types of extension options pages, full page and embedded
 * Full Page Options
 An extension's options page will be displayed in a new tab. The options HTML file is listed registered under the options_page field.
 
-```javascript
+```
 {
   "name": "My extension",
+  "browser_action": {
+    /*"default_popup" : "src/mypopup.html"*/
+  }
   ...
   "options_page": "options.html",
   ...
 }
+```
+![](https://developer.chrome.com/static/images/options/full_page_options.png)
+
+* Embedded Options
+Embedded options allows users to adjust extension options without navigating away from the extensions management page inside an embedded box. To declare an embedded options, register the HTML file under the options_ui field in the extension manifest, with the open_in_tab key set to false.
+
+```
+{
+  "name": "My extension",
+  ...
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": false
+  },
+  ...
+}
+```
+
+![](https://developer.chrome.com/static/images/options/embedded_options.png)
+
+```javascript
+(function () {
+	
+	console.log("background File loaded.");
+	var openOptionsPanel = function( tab ) {
+		 let contentWindowId = tab.windowId;
+		    console.log('contentWindowId', contentWindowId );
+		    
+		  alert("init : "+contentWindowId);
+		  var features = "titlebar=no,menubar=no,location=no," +
+		    "resizable=no,scrollbars=no,status=no," + 
+		    "width=553, height=742,";
+		  window.open("src/mypopup.html", "SeWinID", features);
+		};
+	var initialize = function() {
+	 // debugger;
+	  // click on the chrome-extension icon working only if using Option HTML file.
+	  chrome.browserAction.onClicked.addListener( openOptionsPanel );
+	};
+
+	initialize();
+})();
+```
