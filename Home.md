@@ -25,3 +25,6 @@ _For more information see this [Stack-Overflow Post](http://stackoverflow.com/qu
 * _A **`repository`** is simply a place where the history of your work is stored. It often lives in a .gitsubdirectory_
 
 * _If you want the changes you added to your **forked repository** to be applied to **original repository** then you have to create a **`pull request`** which you can do through UI. Then if they like your contribution, they will merge that with their code._
+
+
+![](http://olegif.com/bin/gifs/00/37/38.gif)
