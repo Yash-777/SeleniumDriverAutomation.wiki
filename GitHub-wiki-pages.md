@@ -130,12 +130,16 @@ HTML Code:
 | :---         |     :---:      |          ---: |
 | <img width="232px" src="https://github.com/unicorn.png" style="width: 232px;" alt="My Unicorn alt <" title="Tooltips message" >   | ![YASH](https://avatars1.githubusercontent.com/u/17373064 "Yashwanth")     | <img width="232px" height="232px" src="http://cdn.sstatic.net/Sites/stackoverflow/img/apple-touch-icon@2.png?v=73d79a89bded&a" style="width: 232px;" alt="stackoverflow alt <" title="Stack Overflow" >    |
 
-#### Youtube videos
+#### [Youtube videos](https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet#youtube-videos)
 They can't be added directly but you can add an image with a link to the video like this:
 ```html
 <a href="http://www.youtube.com/watch?feature=player_embedded&v=YOUTUBE_VIDEO_ID_HERE&feature=youtu.be&t=Future Time in sesonds" 
 target="_blank"><img src="http://img.youtube.com/vi/YOUTUBE_VIDEO_ID_HERE/0.jpg" 
 alt="IMAGE ALT TEXT HERE" width="240" height="180" border="10" /></a>
+
+<!-- (OR) -->
+
+[![IMAGE ALT TEXT HERE](http://img.youtube.com/vi/YOUTUBE_VIDEO_ID_HERE/0.jpg)](http://www.youtube.com/watch?v=YOUTUBE_VIDEO_ID_HERE)
 ```
 <a href="http://www.youtube.com/watch?feature=player_embedded&v=aujzqboRO9Y&feature=youtu.be&t=444" target="_blank"><img src="http://img.youtube.com/vi/aujzqboRO9Y/0.jpg" 
 alt="IMAGE ALT TEXT HERE" width="240" height="180" border="10" /></a>
