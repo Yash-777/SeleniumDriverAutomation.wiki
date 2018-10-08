@@ -12,4 +12,6 @@
 
 **String**
 * [Removing Spaces](JavaScript-String-&-RegExp)
-* [DOM as String, indexOf function](String Contains Specified value)
+* [DOM as String, indexOf function](https://github.com/Yash-777/SeleniumDriverAutomation/wiki/String-Contains-Specified-value)
+
+[**End-to-End Automation Testing**](https://github.com/Yash-777/SeleniumDriverAutomation/wiki/End-to-End-Automation-Testing)
