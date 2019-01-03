@@ -41,109 +41,114 @@ CODEC_ID_RAWVIDEO
 	ERROR org.ffmpeg - [mp4 @ 0000000000317050] track 0: could not find tag, codec not currently supported in container
 ```
 
+### Xuggler Video File Decoding code `CODEC_ID_MPEG4` Firefox error.
+ * No video with supported format and MIME type found
+ * Video can't be played because the file is corrupt
+
+> To solve the problem use **`CODEC_ID_H264`**
 -----
 **Examples**
 * IMediaWriter - [CaptureScreenToFile.java](https://github.com/artclarke/xuggle-xuggler/blob/master/src/com/xuggle/mediatool/demos/CaptureScreenToFile.java) is taken and modified.
 ```java
 class Start extends CaptureScreenToFile implements Runnable {
-	public void run() {
-		StartRecording();
-	}
+    public void run() {
+        StartRecording();
+    }
 }
 
 class Stop extends CaptureScreenToFile implements Runnable {
-	public void run() {
-		stopRecording();
-	}
+    public void run() {
+        stopRecording();
+    }
 }
 
 public class CaptureScreenToFile {
-	
-	static IRational FRAME_RATE = IRational.make(25, 1);
-	final static Integer numberOfScreens = 300;
-	final static String outFile = "E:\\IMediaWriterVedio.mp4";
-	volatile static boolean isSTOPRecording = false;
-	
-	public static void main(String[] args) {
-		new Thread( new Start() ).start();
-		sleep( 1000 * 2 );
-		new Thread( new Stop() ).start();
-	}
-	
-	public void StartRecording() {
-	
-	try {
-		// This is the robot for taking a snapshot of the screen. It's part of Java AWT
-		final Robot robot = new Robot();
-		final Toolkit toolkit = Toolkit.getDefaultToolkit();
-		final Rectangle screenBounds = new Rectangle( toolkit.getScreenSize() );
-	
-		// First, let's make a IMediaWriter to write the file.
-		final IMediaWriter writer = ToolFactory.makeWriter( outFile );
-		System.out.println("MP4 File Location : "+outFile);
+    
+    static IRational FRAME_RATE = IRational.make(25, 1);
+    final static Integer numberOfScreens = 300;
+    final static String outFile = "E:\\IMediaWriterVedio.mp4";
+    volatile static boolean isSTOPRecording = false;
+    
+    public static void main(String[] args) {
+        new Thread( new Start() ).start();
+        sleep( 1000 * 2 );
+        new Thread( new Stop() ).start();
+    }
+    
+    public void StartRecording() {
+    
+    try {
+        // This is the robot for taking a snapshot of the screen. It's part of Java AWT
+        final Robot robot = new Robot();
+        final Toolkit toolkit = Toolkit.getDefaultToolkit();
+        final Rectangle screenBounds = new Rectangle( toolkit.getScreenSize() );
+    
+        // First, let's make a IMediaWriter to write the file.
+        final IMediaWriter writer = ToolFactory.makeWriter( outFile );
+        System.out.println("MP4 File Location : "+outFile);
 
-		// writer.addVideoStream(0, 0, FRAME_RATE, screenBounds.width, screenBounds.height);
-		writer.addVideoStream(0, 0, ICodec.ID.CODEC_ID_H264, screenBounds.width, screenBounds.height);
-	
-		// Capturing the screen with in nano-seconds and combing them all as video.
-		long startTime = System.nanoTime();
-		for (int index = 0; index < numberOfScreens; index++) {
-			// take the screen shot
-			BufferedImage screen = robot.createScreenCapture(screenBounds);
-		
-			// convert to the right image type.
-			BufferedImage bgrScreen = convertToType(screen, BufferedImage.TYPE_3BYTE_BGR);
-		
-			// encode the image
-			writer.encodeVideo(0, bgrScreen, System.nanoTime()-startTime, TimeUnit.NANOSECONDS);
-		
-			System.out.println("encoded image: " +index);
-		
-			// sleep for FrameRate milliseconds
-			Thread.sleep((long) (1000 / FRAME_RATE.getDouble()));
-		
-			if( isSTOPRecording ) {
-				writer.close();	break;
-			}
-		}
-		
-		// Tell the writer to close and write the trailer if needed
-		if( !isSTOPRecording ) {
-			writer.close();
-		}
-	} catch (Throwable e) {
-		System.err.println("an error occurred: " + e.getMessage());
-	}
-	
-	}
-	protected void stopRecording() {
-		System.out.println("Stop Recording...");
-		isSTOPRecording = true;
-	}
-	
-	public BufferedImage convertToType(BufferedImage sourceImage, int targetType){
-		BufferedImage image;
-		/* If the source image is the same type as the target type,
-		 * then original image is returned.*/
-		if (sourceImage.getType() == targetType) {
-			return sourceImage;
-		}
-		/* otherwise new image of the correct type is created 
-		 * and the content of the source image is copied into the new image.
-		 */
-		else { 
-			image = new BufferedImage(sourceImage.getWidth(), sourceImage.getHeight(), targetType);
-			image.getGraphics().drawImage(sourceImage, 0, 0, null);
-		}
-		return image;
-	}
-	protected static void sleep(int millis) {
-		try {
-			Thread.sleep( millis );
-		} catch (InterruptedException e) {
-			e.printStackTrace();
-		}
-	}
+        // writer.addVideoStream(0, 0, FRAME_RATE, screenBounds.width, screenBounds.height);
+        writer.addVideoStream(0, 0, ICodec.ID.CODEC_ID_H264, screenBounds.width, screenBounds.height);
+    
+        // Capturing the screen with in nano-seconds and combing them all as video.
+        long startTime = System.nanoTime();
+        for (int index = 0; index < numberOfScreens; index++) {
+            // take the screen shot
+            BufferedImage screen = robot.createScreenCapture(screenBounds);
+        
+            // convert to the right image type.
+            BufferedImage bgrScreen = convertToType(screen, BufferedImage.TYPE_3BYTE_BGR);
+        
+            // encode the image
+            writer.encodeVideo(0, bgrScreen, System.nanoTime()-startTime, TimeUnit.NANOSECONDS);
+        
+            System.out.println("encoded image: " +index);
+        
+            // sleep for FrameRate milliseconds
+            Thread.sleep((long) (1000 / FRAME_RATE.getDouble()));
+        
+            if( isSTOPRecording ) {
+                writer.close();    break;
+            }
+        }
+        
+        // Tell the writer to close and write the trailer if needed
+        if( !isSTOPRecording ) {
+            writer.close();
+        }
+    } catch (Throwable e) {
+        System.err.println("an error occurred: " + e.getMessage());
+    }
+    
+    }
+    protected void stopRecording() {
+        System.out.println("Stop Recording...");
+        isSTOPRecording = true;
+    }
+    
+    public BufferedImage convertToType(BufferedImage sourceImage, int targetType){
+        BufferedImage image;
+        /* If the source image is the same type as the target type,
+         * then original image is returned.*/
+        if (sourceImage.getType() == targetType) {
+            return sourceImage;
+        }
+        /* otherwise new image of the correct type is created 
+         * and the content of the source image is copied into the new image.
+         */
+        else { 
+            image = new BufferedImage(sourceImage.getWidth(), sourceImage.getHeight(), targetType);
+            image.getGraphics().drawImage(sourceImage, 0, 0, null);
+        }
+        return image;
+    }
+    protected static void sleep(int millis) {
+        try {
+            Thread.sleep( millis );
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+    }
 }
 ```
 
