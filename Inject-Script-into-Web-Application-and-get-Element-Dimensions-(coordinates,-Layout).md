@@ -16,19 +16,19 @@ _If we want to inject JS File as a String. First we need get file content to a S
 ```
 Scanner sc = null;
 try {
-	sc = new Scanner(new FileInputStream(new File("injectingToDOM.js")));
+    sc = new Scanner(new FileInputStream(new File("injectingToDOM.js")));
 } catch (FileNotFoundException e) {
-	e.printStackTrace();
+    e.printStackTrace();
 }
 
 String inject = ""; 
 while (sc.hasNext()) {
-	String[] s = sc.next().split("\r\n");
-	
-	for (int i = 0; i < s.length; i++) {
-		inject += s[i];
-		inject += " ";
-	}
+    String[] s = sc.next().split("\r\n");
+    
+    for (int i = 0; i < s.length; i++) {
+        inject += s[i];
+        inject += " ";
+    }
 }
 ```
 
@@ -53,22 +53,22 @@ _To get the Layout width and height use these functions on HTMLElement [`offsetW
 ```
 injectingToDOM.js
 -----------------
-	var dimensions = {
-		json : {'Left' : '0', 'Top' : '0'},
+    var dimensions = {
+        json : {'Left' : '0', 'Top' : '0'},
 
-		position : function( element ) {
-			dimensions.json.Left = element.getBoundingClientRect().left;
-			dimensions.json.Top  = element.getBoundingClientRect().top;
+        position : function( element ) {
+            dimensions.json.Left = element.getBoundingClientRect().left;
+            dimensions.json.Top  = element.getBoundingClientRect().top;
 
-			return dimensions.json;
-		}
-	};
-	return dimensions.position(arguments[0]);
+            return dimensions.json;
+        }
+    };
+    return dimensions.position(arguments[0]);
 
 JAVA
 ----
-	Object name = ((JavascriptExecutor) driver).executeScript(inject, "document.querySelector( '.url' )");
-        // From browser console « console.log('JSON :', dimensions.position( document.querySelector( '.url' ) ));
+    Object name = ((JavascriptExecutor) driver).executeScript(inject, "document.querySelector( '.url' )");
+    // From browser console « console.log('JSON :', dimensions.position( document.querySelector( '.url' ) ));
 ```
 
 **_NOTE :_** _If you are passing JS-File as String to executeScript(). Then don't use any comments in between JavaScript code, remove all commented data. because we are sending js file data in single line._
@@ -80,17 +80,38 @@ _To add external script file to a browser web application. we are creating a '[S
 ```
 serverJS.js
 -----------
-	document.ourFunction =  function( serverJS ){
-		var getHeadTag		=	document.getElementsByTagName('head')[0]; 
-		var newScriptTag	=	document.createElement('script'); 
-		newScriptTag.type	=	'text/javascript'; 
-		newScriptTag.src	=	serverJS;
-		// adding <script> to the end of <head> tag.
-		getHeadTag.appendChild(newScriptTag);
-	}
-	// document.ourFunction('http://localhost:8088/WebApplication/serverJS.js');
+    document.ourFunction =  function( serverJS ){
+        var getHeadTag        =    document.getElementsByTagName('head')[0]; 
+        var newScriptTag    =    document.createElement('script'); 
+        newScriptTag.type    =    'text/javascript'; 
+        newScriptTag.src    =    serverJS;
+        // adding <script> to the end of <head> tag.
+        getHeadTag.appendChild(newScriptTag);
+    }
+    // document.ourFunction('http://localhost:8088/WebApplication/serverJS.js');
 
 JAVA
 ----
-	jse.executeScript("document.ourFunction('http://localhost:8088/WebApplication/serverJS.js')");
+    jse.executeScript("document.ourFunction('http://localhost:8088/WebApplication/serverJS.js')");
 ```
+
+---
+
+```
+Refused to execute inline event handler because it violates the following Content Security Policy directive:
+"script-src 'self' 'unsafe-eval' https://*.flixcart.com ... Either the 'unsafe-inline' keyword, a hash ('sha256-...'),
+or a nonce ('nonce-...') is required to enable inline execution.
+```
+
+By Disable Content-Security-Policy [`1.0.6`](https://chrome.google.com/webstore/detail/disable-content-security/ieelmcmcagommplceebfedjlakkhpden?hl=en): the following code will work fine. Injecting script as String to the bowser for an application.
+```html
+<button id='doneButton' onclick='document.func()'> Done </button>
+<button id='doneButton' onclick='func()'> Done </button>
+```
+
+With out CSP: inorder to work the above function we need to onclick attribute to an element and we need to add the listener funtions to it.
+
+---
+
+Form java driver if we need to pass a value to the function then use `var function with prams` otherwise function will execute with but receives the default values.
+
