@@ -1,3 +1,46 @@
+#### JNLP and [API 6.0.10 Maintenance Release 2](https://download.oracle.com/otndocs/jcp/jnlp-6.0.10-mrel2-full-oth-JSpec/), [File Syntax](https://docs.oracle.com/javase/7/docs/technotes/guides/javaws/developersguide/syntax.html)
+
+| JNLP [Elements Image](http://www.pigadas.com/2011/09/jnlp-application-security-assessment_28.html) |
+| :--: |
+| ![](https://zqyves.files.wordpress.com/2011/07/jnlp-file-overview.gif) |
+
+ * The jnlp element is the root element. It has a set of attributes that are used to specify information that is specific to the JNLP file itself.
+ * The information element describes meta-information about the application. That information can, for example, be shown to the user during download. This is explained later in this section.
+ * The security element is used to request a trusted application environment. This is described in detail in section 5.3.
+ * The resources element specifies all the resources that are part of the application, such as Java class files, native libraries, and system properties. Section 4 describes this in detail.
+T * he final part of a JNLP file is one of the following four elements: application-desc, applet-desc, component-desc, and installer-desc. Only one of the four can be specified in each JNLP file. A JNLP file with either an application-desc or applet-desc is called an application descriptor, whereas a JNLP file with an component-desc or an installer-desc element is called an extension descriptor. These elements are described later in this section.
+The following JNLP file fragment shows the outline with the actual syntax for a JNLP file:
+
+```xml
+<1-- <html><body>Redirecting to already running application...</body></html> -->
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<jnlp spec="1.0+" codebase="https://download.oracle.com/otndocs/jcp/jnlp-6.0.10-mrel2-full-oth-JSpec/" xmlns:jfx="http://javafx.com" href="https://www.mysite.com/application/jws.jnlp;jsessionid=AC207723D2587F0CEE9944E604865EE3.jvm_21101">
+  <information>
+    <title>JNLP Internet Application</title>
+    <vendor>Oracle Corporation</vendor>
+    <homepage href="http://java.oracle.com/"/>
+    <description>JNLP Internet Application</description>
+  </information>
+<resources os="Windows" arch="i386">    </resources>
+<resources os="Windows" arch="x86">     </resources>
+<resources os="Windows" arch="x86_64">  </resources>
+<resources os="Windows" arch="amd64">   </resources>
+<resources os="Linux"   arch="x86">     </resources>
+<resources os="Linux"   arch="i386">    </resources>
+<resources os="Linux"   arch="x86_64">  </resources>
+<resources os="Linux"   arch="amd64">   </resources>
+<resources os="Mac"     arch="i386">    </resources>
+<resources os="Mac"     arch="x86_64">  </resources>
+<resources os="SunOS"   arch="sparc">   </resources>
+  <nativelib href="lib/solaris/corelibs.jar" download="eager"/>
+  <jar href="windows/dpfpenrollment.jar" main="false" download="lazy" />
+</resources>
+  <security> ... </security>
+  <application-desc> ... </application-desc>
+</jnlp>
+```
+
+---
 
 <div class="ui_qtext_image_wrapper">
 <img alt="https://www.quora.com/in/Where-can-I-get-a-summer-internship-on-Core-Java-C++-HTML-and-CSS-in-India-for-summer-2015" height="60" src="https://qph.ec.quoracdn.net/main-qimg-5a2f1cba5d464c324872648436b63151.webp" width="60">
